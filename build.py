@@ -134,11 +134,37 @@ def check_calls_outside_blocks(code):
             assert depth == 0, "a NUMIN/FMT call is inside a block"
 
 
+def notes():
+    """CLASS NOTES section from NOTES.md: # starts a chapter, --- a new screen."""
+    import textwrap
+    chapters = []
+    for block in re.split(r"^# ", (ROOT / "NOTES.md").read_text(), flags=re.M)[1:]:
+        title, body = block.split("\n", 1)
+        chapters.append((title.strip(), body))
+    assert len(chapters) <= 8 and all(len(t) <= 20 for t, _ in chapters)
+    lines = ["Lbl W", 'Menu("CLASS NOTES",' + ",".join(
+        f'"{t}",W{i}' for i, (t, _) in enumerate(chapters, 1)) + ',"BACK",N)']
+    for i, (title, body) in enumerate(chapters, 1):
+        lines.append(f"Lbl W{i}")
+        screens = []
+        for page in (p.strip() for p in body.split("---")):
+            wrapped = []
+            for para in page.splitlines():
+                wrapped += textwrap.wrap(para, 26)
+            screens += [wrapped[k:k + 9] for k in range(0, len(wrapped), 9)]
+        for n, scr in enumerate(screens, 1):
+            lines.append("ClrHome")
+            lines.append("Disp " + ",".join(f'"{l}"' for l in [f"{title} {n}/{len(screens)}"] + scr))
+            lines.append("Pause ")
+        lines.append("Goto W")
+    return "\n".join(lines)
+
+
 def source():
     for k in CALLS:
         CALLS[k] = 0
     code = "\n".join(p.read_text().rstrip("\n") for p in sorted((ROOT / "src").glob("main*.txt")))
-    code = expand(code)
+    code = expand(code) + "\n" + notes()
     for name, (lbl, prefix) in SUBS.items():
         body = macro(name)
         back = "\n".join(f"If L₁(1)={k}\nGoto {prefix}{'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'[k]}"

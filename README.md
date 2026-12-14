@@ -15,7 +15,7 @@ One all-in-one chemistry program for the **TI-84 Plus CE**. One file: `build/CHE
 | Units: metric prefixes, temperature, English↔metric, factor-label chain | Balance an equation + count atoms on each side |
 | Density: find D, M or V; water displacement; box volume | Light: E = hν, c = λν, E = hc/λ (all six directions) |
 | Atoms: p/n/e, element from p/n/e, average atomic mass, % of 2 isotopes | Nuclear: decay products, amount left, time, half-life |
-| Periodic table: look up any of 118 elements, find by group + period, trends | |
+| Periodic table: look up any of 118 elements, find by group + period, trends | Class notes: Ch 1, 2, 4, 5, 6, 7, 8-9 (from [NOTES.md](NOTES.md)) |
 | Ion charges: by group or symbol, ionic formula (criss-cross) | |
 
 Every answer shows the formula, your numbers, what the calculator gets, the sig-fig rule used, and the final answer with units.
