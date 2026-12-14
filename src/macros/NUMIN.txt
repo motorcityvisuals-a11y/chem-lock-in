@@ -1,0 +1,151 @@
+Input Str5,Str9
+0→V
+""→Str1
+For(I,1,length(Str9))
+sub(Str9,I,1)→Str3
+If Str3="-"
+"⁻"→Str3
+If Str3="E"
+"ᴇ"→Str3
+If Str3≠"," and Str3≠" "
+Str1+Str3→Str1
+End
+inString(Str1,"*10^")→I
+If I
+Then
+If I=1 or I+4>length(Str1)
+Then
+1→V
+Else
+sub(Str1,1,I-1)+"ᴇ"+sub(Str1,I+4,length(Str1)-I-3)→Str1
+End
+End
+If length(Str1)=0
+1→V
+0→P
+0→Q
+0→T
+If not(V)
+Then
+For(I,1,length(Str1))
+sub(Str1,I,1)→Str3
+If inString("0123456789",Str3)
+Then
+If not(Q)
+T+1→T
+Else
+If Str3="."
+Then
+If Q
+1→V
+P+1→P
+Else
+If Str3="⁻"
+Then
+If I>1
+Then
+If sub(Str1,I-1,1)≠"ᴇ"
+1→V
+End
+Else
+If Str3="ᴇ"
+Then
+If Q
+1→V
+I→Q
+Else
+1→V
+End
+End
+End
+End
+End
+If P>1 or T=0 or Q=1
+1→V
+End
+If not(V)
+Then
+sub(Str1,length(Str1),1)→Str3
+If Str3="ᴇ" or Str3="⁻"
+1→V
+End
+0→W
+If not(V)
+Then
+If Q
+expr(sub(Str1,Q+1,length(Str1)-Q))→W
+If abs(W)>99
+1→V
+End
+If not(V)
+Then
+If Q
+Then
+sub(Str1,1,Q-1)→Str4
+Else
+Str1→Str4
+End
+If sub(Str4,1,1)="⁻"
+sub(Str4,2,length(Str4)-1)→Str4
+0→F
+0→L
+0→R
+0→O
+For(I,1,length(Str4))
+sub(Str4,I,1)→Str3
+If Str3="."
+Then
+I→O
+Else
+If O
+R+1→R
+If Str3≠"0"
+Then
+If not(F)
+I→F
+I→L
+End
+End
+End
+If F=0
+Then
+max(1,R)→S
+Else
+If O
+Then
+length(Str4)-F+1-(O>F)→S
+Else
+L-F+1→S
+End
+End
+If O
+Then
+R-W→D
+Else
+If F
+Then
+L-length(Str4)-W→D
+Else
+⁻W→D
+End
+End
+If F
+Then
+If O
+Then
+O-F→H
+Else
+length(Str4)+1-F→H
+End
+If H>0
+H-1→H
+If H+W>98 or H+W<⁻98
+1→V
+End
+End
+If V
+Then
+Disp "ERROR: NOT A NUMBER I","CAN READ. TYPE IT LIKE","2.5 OR 6.02E23"
+Else
+expr(Str1)→X
+End

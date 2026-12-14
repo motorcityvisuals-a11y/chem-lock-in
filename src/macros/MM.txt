@@ -1,0 +1,31 @@
+0→M
+0→E
+{0}→L₃
+{0}→L₄
+1→O
+Disp "TYPE EACH ELEMENT","AND ITS ATOM COUNT.","TYPE 0 WHEN DONE.","EX: H2O = H 2, O 1"
+While O
+Input "SYMBOL (0=DONE):",Str9
+If Str9="0"
+Then
+0→O
+Else
+@SYM
+If Z=0
+Then
+Disp "NOT AN ELEMENT.","USE CAPS: CL NOT Cl"
+Else
+Input "HOW MANY ATOMS=",C
+If C<1 or fPart(C)
+Then
+Disp "WHOLE NUMBER 1+ ONLY.","NO HALF ATOMS."
+Else
+E+1→E
+Z→L₃(E)
+C→L₄(E)
+M+CL₅(Z)→M
+Disp toString(C)+" x "+toString(L₅(Z))+" = "+toString(CL₅(Z))
+End
+End
+End
+End

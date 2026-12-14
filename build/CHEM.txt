@@ -1,0 +1,2169 @@
+Normal
+Float
+"H HeLiBeB C N O F NeNaMgAlSiP S ClArK CaScTiV CrMnFeCoNiCuZnGaGeAsSeBrKrRbSrY ZrNbMoTcRuRhPdAgCdInSnSbTeI XeCsBaLaCePrNdPmSmEuGdTbDyHoErTmYbLuHfTaW ReOsIrPtAuHgTlPbBiPoAtRnFrRaAcThPaU NpPuAmCmBkCfEsFmMdNoLrRfDbSgBhHsMtDsRgCnNhFlMcLvTsOg"→Str0
+{1.008,4.003,6.94,9.012,10.81,12.01,14.01,16,19,20.18,22.99,24.31,26.98,28.09,30.97,32.06,35.45,39.95,39.1,40.08,44.96,47.87,50.94,52,54.94,55.85,58.93,58.69,63.55,65.38,69.72,72.63,74.92,78.97,79.9,83.8,85.47,87.62,88.91,91.22,92.91,95.95,98,101.07,102.91,106.42,107.87,112.41,114.82,118.71,121.76,127.6,126.9,131.29,132.91,137.33,138.91,140.12,140.91,144.24,145,150.36,151.96,157.25,158.93,162.5,164.93,167.26,168.93,173.05,174.97,178.49,180.95,183.84,186.21,190.23,192.22,195.08,196.97,200.59,204.38,207.2,208.98,209,210,222,223,226,227,232.04,231.04,238.03,237,244,243,247,247,251,252,257,258,259,262,267,268,269,270,277,278,281,282,285,286,289,290,293,294,294}→L₅
+{1,18,1,2,13,14,15,16,17,18,1,2,13,14,15,16,17,18,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,1,2,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,1,2,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18}→L₆
+Lbl M
+ClrHome
+Menu("CHEM LOCK IN 1/2","SIG FIGS",A,"SCI NOTATION",B,"UNIT CONVERT",C,"DENSITY",D,"ATOMS + ISOTOPES",E,"PERIODIC TABLE",F,"ION CHARGES",G,"NEXT PAGE",N,"QUIT",Q)
+Lbl N
+Menu("CHEM LOCK IN 2/2","ELECTRON CONFIG",H,"MOLES + MOLAR MASS",I,"BALANCE EQUATION",J,"LIGHT E=hv c=λv",K,"NUCLEAR + HALF-LIFE",L,"BACK",M,"QUIT",Q)
+Lbl ER
+Pause 
+Goto M
+Lbl BG
+Disp "ERROR: ANSWER TOO BIG OR","TOO SMALL FOR THE TI-84."
+Goto ER
+Lbl Q
+ClrHome
+Stop
+Lbl A
+Menu("SIG FIGS","COUNT SIG FIGS",A1,"ROUND A NUMBER",A2,"MULTIPLY / DIVIDE",A3,"ADD / SUBTRACT",A4,"THE RULES",A5,"BACK",M)
+Lbl A1
+ClrHome
+"NUMBER:"→Str5
+{1}→L₁
+Goto NU
+Lbl θ1
+If V
+Goto ER
+Disp "SIG FIGS: "+toString(S)
+Goto ER
+Lbl A2
+ClrHome
+"NUMBER:"→Str5
+{2}→L₁
+Goto NU
+Lbl θ2
+If V
+Goto ER
+X→Y
+Input "HOW MANY SIG FIGS=",N
+If N<1 or N>10 or fPart(N)
+Then
+Disp "ERROR: PICK A WHOLE","NUMBER FROM 1 TO 10."
+Goto ER
+End
+Y→X
+{1}→L₁
+Goto FM
+Lbl Z1
+Disp "ANSWER:",Str7,"SCI NOTATION:",Str5
+Goto ER
+Lbl A3
+ClrHome
+Disp "x AND / RULE:","KEEP FEWEST SIG FIGS"
+"FIRST:"→Str5
+{3}→L₁
+Goto NU
+Lbl θ3
+If V
+Goto ER
+X→Y
+S→K
+"SECOND:"→Str5
+{4}→L₁
+Goto NU
+Lbl θ4
+If V
+Goto ER
+X→U
+S→C
+Menu("DO WHAT","MULTIPLY",A6,"DIVIDE",A7)
+Lbl A6
+If log(abs(Y)+(Y=0))+log(abs(U)+(U=0))≥99
+Goto BG
+YU→X
+Goto A8
+Lbl A7
+If U=0
+Then
+Disp "ERROR: CANNOT DIVIDE","BY 0."
+Goto ER
+End
+If abs(log(abs(Y)+(Y=0))-log(abs(U)))≥99
+Goto BG
+Y/U→X
+Lbl A8
+min(K,C)→N
+ClrHome
+Disp "CALCULATOR SAYS:",X,"SIG FIGS: "+toString(K)+" AND "+toString(C),"KEEP FEWEST: "+toString(N)
+{2}→L₁
+Goto FM
+Lbl Z2
+Disp "ANSWER:",Str7
+Goto ER
+Lbl A4
+ClrHome
+Disp "+ AND - RULE: KEEP","FEWEST DECIMAL PLACES"
+"FIRST:"→Str5
+{5}→L₁
+Goto NU
+Lbl θ5
+If V
+Goto ER
+X→Y
+D→K
+"SECOND:"→Str5
+{6}→L₁
+Goto NU
+Lbl θ6
+If V
+Goto ER
+X→U
+D→C
+Menu("DO WHAT","ADD",A9,"SUBTRACT",AA)
+Lbl A9
+Y+U→X
+Goto AB
+Lbl AA
+Y-U→X
+Lbl AB
+min(K,C)→E
+ClrHome
+Disp "CALCULATOR SAYS:",X
+If E≥0
+Disp "KEEP "+toString(E)+" DECIMAL PLACES"
+If E<0
+Disp "ROUND TO THE "+toString(10^(⁻E))+"s"
+If E≥0
+Then
+round(X,min(9,E))→X
+Else
+round(X/10^(⁻E),0)*10^(⁻E)→X
+End
+int(log(abs(X)+(X=0))+1ᴇ⁻12)+1+E→N
+{3}→L₁
+Goto FM
+Lbl Z3
+If X=0 and E>0
+Then
+"0."→Str7
+For(J,1,min(9,E))
+Str7+"0"→Str7
+End
+End
+Disp "ANSWER:",Str7
+Goto ER
+Lbl A5
+ClrHome
+Disp "NOT 0 = ALWAYS COUNTS","0 BETWEEN = COUNTS","0 IN FRONT = NEVER","0 AT END + DOT = COUNTS","0 AT END, NO DOT = NO","EX: 0.0450 = 3","EX: 1200 = 2, 1200. = 4"
+Pause 
+Disp "x / : FEWEST SIG FIGS","+ - : FEWEST DECIMALS","EXACT #s DO NOT COUNT"
+Goto ER
+Lbl B
+Menu("SCI NOTATION","TO SCI NOTATION",B1,"FROM SCI NOTATION",B2,"BACK",M)
+Lbl B1
+ClrHome
+Disp "EX: 52,300,000 OR 0.0045"
+"NUMBER:"→Str5
+{7}→L₁
+Goto NU
+Lbl θ7
+If V
+Goto ER
+S→N
+{4}→L₁
+Goto FM
+Lbl Z4
+If X≠0
+Then
+If G>0
+Disp "MOVE DOT LEFT "+toString(G),"POWER IS + "+toString(G)
+If G<0
+Disp "MOVE DOT RIGHT "+toString(⁻G),"POWER IS - "+toString(⁻G)
+If G=0
+Disp "DOT DOES NOT MOVE","POWER IS 0"
+End
+Disp "SIG FIGS KEPT: "+toString(N),"ANSWER:",Str5
+Goto ER
+Lbl B2
+ClrHome
+Disp "EX: 5.23 x 10^7","TYPE 5.23 THEN 7"
+"NUMBER (EX 5.23):"→Str5
+{8}→L₁
+Goto NU
+Lbl θ8
+If V
+Goto ER
+X→Y
+S→K
+Input "POWER OF 10=",E
+If fPart(E) or abs(E)>99
+Then
+Disp "ERROR: POWER MUST BE A","WHOLE NUMBER -99 TO 99."
+Goto ER
+End
+If log(abs(Y)+(Y=0))+E≥99 or (Y≠0)(log(abs(Y)+(Y=0))+E<⁻98)
+Goto BG
+Y*10^E→X
+K→N
+{5}→L₁
+Goto FM
+Lbl Z5
+If E>0
+Disp "MOVE DOT RIGHT "+toString(E)
+If E<0
+Disp "MOVE DOT LEFT "+toString(⁻E)
+Disp "ANSWER:",Str7
+Goto ER
+Lbl C
+Menu("UNIT CONVERT","METRIC PREFIXES",C1,"TEMPERATURE",C2,"ENGLISH / METRIC",C3,"FACTOR LABEL CHAIN",C4,"BACK",M)
+Lbl C1
+ClrHome
+"VALUE:"→Str5
+{9}→L₁
+Goto NU
+Lbl θ9
+If V
+Goto ER
+X→Y
+S→K
+Disp "1 TERA  T   8 DECI  d","2 GIGA  G   9 CENTI c","3 MEGA  M  10 MILLI m","4 KILO  k  11 MICRO u","5 HECTO h  12 NANO  n","6 DEKA da  13 PICO  p","7 BASE (g, L, m, s)"
+Input "FROM #",A
+Input "TO #",B
+If A<1 or A>13 or B<1 or B>13 or fPart(A) or fPart(B)
+Then
+Disp "ERROR: PICK 1 TO 13."
+Goto ER
+End
+{12,9,6,3,2,1,0,⁻1,⁻2,⁻3,⁻6,⁻9,⁻12}→L₁
+L₁(A)-L₁(B)→E
+If log(abs(Y)+(Y=0))+E≥99 or (Y≠0)(log(abs(Y)+(Y=0))+E<⁻98)
+Goto BG
+Y*10^E→X
+K→N
+{6}→L₁
+Goto FM
+Lbl Z6
+ClrHome
+"TERA GIGA MEGA KILO HECTODEKA BASE DECI CENTIMILLIMICRONANO PICO "→Str2
+Disp "FROM "+sub(Str2,5A-4,5),"TO   "+sub(Str2,5B-4,5),"MULTIPLY BY 10^"+toString(E),"ANSWER:",Str7,"SCI:",Str5
+Goto ER
+Lbl C2
+Menu("TEMPERATURE","C TO K",T1,"K TO C",T2,"C TO F",T3,"F TO C",T4,"K TO F",T5,"F TO K",T6,"BACK",M)
+Lbl T1
+1→A
+Goto T7
+Lbl T2
+2→A
+Goto T7
+Lbl T3
+3→A
+Goto T7
+Lbl T4
+4→A
+Goto T7
+Lbl T5
+5→A
+Goto T7
+Lbl T6
+6→A
+Lbl T7
+ClrHome
+"TEMPERATURE:"→Str5
+{10}→L₁
+Goto NU
+Lbl θA
+If V
+Goto ER
+X→Y
+If (A=1 or A=3)(Y<⁻273.15) or (A=2 or A=5)(Y<0) or (A=4 or A=6)(Y<⁻459.67)
+Then
+Disp "ERROR: COLDER THAN","ABSOLUTE ZERO. NOTHING","GETS THAT COLD."
+Goto ER
+End
+If A=1
+Then
+Disp "K = C + 273.15"
+Y+273.15→X
+min(max(D,0),2)→E
+End
+If A=2
+Then
+Disp "C = K - 273.15"
+Y-273.15→X
+min(max(D,0),2)→E
+End
+If A=3
+Then
+Disp "F = 1.8 x C + 32"
+1.8Y+32→X
+max(D,0)→E
+End
+If A=4
+Then
+Disp "C = (F - 32) / 1.8"
+(Y-32)/1.8→X
+max(D,0)→E
+End
+If A=5
+Then
+Disp "F = 1.8(K - 273.15) + 32"
+1.8(Y-273.15)+32→X
+min(max(D,0),2)→E
+End
+If A=6
+Then
+Disp "K = (F-32)/1.8 + 273.15"
+(Y-32)/1.8+273.15→X
+min(max(D,0),2)→E
+End
+Disp "CALCULATOR SAYS:",X
+If E≥0
+Then
+round(X,min(9,E))→X
+Else
+round(X/10^(⁻E),0)*10^(⁻E)→X
+End
+int(log(abs(X)+(X=0))+1ᴇ⁻12)+1+E→N
+{7}→L₁
+Goto FM
+Lbl Z7
+If X=0 and E>0
+Then
+"0."→Str7
+For(J,1,min(9,E))
+Str7+"0"→Str7
+End
+End
+Disp "ANSWER:",Str7
+Goto ER
+Lbl C3
+ClrHome
+Disp "1 INCH-CM   7 QUART-L","2 FOOT-M    8 ATM-kPa","3 MILE-KM   9 ATM-mmHg","4 POUND-KG 10 CAL-J","5 OUNCE-G  11 YARD-M","6 GALLON-L 12 POUND-G"
+Input "PAIR #",A
+If A<1 or A>12 or fPart(A)
+Then
+Disp "ERROR: PICK 1 TO 12."
+Goto ER
+End
+{2.54,.3048,1.609344,.45359237,28.349523125,3.785411784,.946352946,101.325,760,4.184,.9144,453.59237}→L₁
+L₁(A)→U
+sub("INCH  FOOT  MILE  POUND OUNCE GALLONQUART ATM   ATM   CAL   YARD  POUND ",6A-5,6)→Str2
+sub("cm    m     km    kg    g     L     L     kPa   mmHg  J     m     g     ",6A-5,6)→Str6
+Disp "1: "+Str2+"TO "+Str6,"2: "+Str6+"TO "+Str2
+Pause 
+Menu("WHICH WAY","1: LEFT TO RIGHT",C5,"2: RIGHT TO LEFT",C6)
+Lbl C5
+1→B
+Goto C7
+Lbl C6
+2→B
+Lbl C7
+ClrHome
+"VALUE:"→Str5
+{11}→L₁
+Goto NU
+Lbl θB
+If V
+Goto ER
+X→Y
+If abs(log(abs(Y)+(Y=0)))≥95
+Goto BG
+S→N
+If B=1
+Then
+Disp "1 "+Str2+"= "+toString(U)+" "+Str6,"MULTIPLY BY "+toString(U)
+YU→X
+Else
+Disp "1 "+Str2+"= "+toString(U)+" "+Str6,"DIVIDE BY "+toString(U)
+Y/U→X
+End
+Disp "CALCULATOR SAYS:",X
+{8}→L₁
+Goto FM
+Lbl Z8
+Disp "ANSWER ("+toString(N)+" SIG FIGS):",Str7
+Goto ER
+Lbl C4
+ClrHome
+Disp "MULTIPLY BY TOP,","DIVIDE BY BOTTOM.","EX: 60 MIN x 60 s/1 MIN","TYPE 0 FOR TOP WHEN DONE"
+"START VALUE:"→Str5
+{12}→L₁
+Goto NU
+Lbl θC
+If V
+Goto ER
+X→Y
+S→K
+1→O
+While O
+Input "TOP (0=DONE)=",A
+If A=0
+Then
+0→O
+Else
+Input "BOTTOM=",B
+If A<0 or B≤0
+Then
+Disp "ERROR: USE NUMBERS","MORE THAN 0."
+Else
+If abs(log(abs(Y)+(Y=0))+log(A)-log(B))≥98
+Then
+Disp "ERROR: TOO BIG."
+Else
+YA/B→Y
+Disp "SO FAR: "+toString(Y)
+End
+End
+End
+End
+Y→X
+K→N
+{9}→L₁
+Goto FM
+Lbl Z9
+Disp "ANSWER:",Str7
+Goto ER
+Lbl D
+Menu("DENSITY D=M/V","FIND DENSITY",D1,"FIND MASS",D2,"FIND VOLUME",D3,"VOLUME BY WATER",D4,"VOLUME OF BOX",D5,"BACK",M)
+Lbl D1
+ClrHome
+Disp "DENSITY = MASS / VOLUME"
+"MASS (g):"→Str5
+{13}→L₁
+Goto NU
+Lbl θD
+If V
+Goto ER
+X→Y
+S→K
+"VOLUME (mL OR cm3):"→Str5
+{14}→L₁
+Goto NU
+Lbl θE
+If V
+Goto ER
+If Y≤0 or X≤0
+Goto DZ
+If abs(log(Y)-log(X))≥98
+Goto BG
+min(K,S)→N
+Disp "D = M / V","DIVIDE "+toString(Y),"BY "+toString(X)
+Y/X→X
+" g/mL"→Str6
+Goto DA
+Lbl D2
+ClrHome
+Disp "MASS = DENSITY x VOLUME"
+"DENSITY (g/mL):"→Str5
+{15}→L₁
+Goto NU
+Lbl θF
+If V
+Goto ER
+X→Y
+S→K
+"VOLUME (mL):"→Str5
+{16}→L₁
+Goto NU
+Lbl θG
+If V
+Goto ER
+If Y≤0 or X≤0
+Goto DZ
+If abs(log(Y)+log(X))≥98
+Goto BG
+min(K,S)→N
+Disp "M = D x V","MULTIPLY "+toString(Y),"BY "+toString(X)
+YX→X
+" g"→Str6
+Goto DA
+Lbl D3
+ClrHome
+Disp "VOLUME = MASS / DENSITY"
+"MASS (g):"→Str5
+{17}→L₁
+Goto NU
+Lbl θH
+If V
+Goto ER
+X→Y
+S→K
+"DENSITY (g/mL):"→Str5
+{18}→L₁
+Goto NU
+Lbl θI
+If V
+Goto ER
+If Y≤0 or X≤0
+Goto DZ
+If abs(log(Y)-log(X))≥98
+Goto BG
+min(K,S)→N
+Disp "V = M / D","DIVIDE "+toString(Y),"BY "+toString(X)
+Y/X→X
+" mL"→Str6
+Lbl DA
+Disp "CALCULATOR SAYS:",X,"KEEP FEWEST SIG FIGS: "+toString(N)
+{10}→L₁
+Goto FM
+Lbl ZA
+Disp "ANSWER:",Str7+Str6
+Goto ER
+Lbl DZ
+Disp "ERROR: MUST BE MORE","THAN 0. NO ZERO, NO","MINUS AMOUNTS."
+Goto ER
+Lbl D4
+ClrHome
+Disp "VOLUME = END - START"
+"START WATER (mL):"→Str5
+{19}→L₁
+Goto NU
+Lbl θJ
+If V
+Goto ER
+X→Y
+D→K
+"END WATER (mL):"→Str5
+{20}→L₁
+Goto NU
+Lbl θK
+If V
+Goto ER
+If Y<0 or X<Y
+Then
+Disp "ERROR: END MUST BE MORE","THAN START. THE OBJECT","PUSHES WATER UP."
+Goto ER
+End
+min(K,D)→E
+Disp "V = "+toString(X)+" - "+toString(Y)
+X-Y→X
+If E≥0
+Then
+round(X,min(9,E))→X
+Else
+round(X/10^(⁻E),0)*10^(⁻E)→X
+End
+int(log(abs(X)+(X=0))+1ᴇ⁻12)+1+E→N
+{11}→L₁
+Goto FM
+Lbl ZB
+If X=0 and E>0
+Then
+"0."→Str7
+For(J,1,min(9,E))
+Str7+"0"→Str7
+End
+End
+Disp "ANSWER:",Str7+" mL"
+Goto ER
+Lbl D5
+ClrHome
+Disp "VOLUME = L x W x H"
+"LENGTH:"→Str5
+{21}→L₁
+Goto NU
+Lbl θL
+If V
+Goto ER
+X→Y
+S→K
+"WIDTH:"→Str5
+{22}→L₁
+Goto NU
+Lbl θM
+If V
+Goto ER
+X→U
+min(K,S)→K
+"HEIGHT:"→Str5
+{23}→L₁
+Goto NU
+Lbl θN
+If V
+Goto ER
+If Y≤0 or U≤0 or X≤0
+Goto DZ
+If log(Y)+log(U)+log(X)≥98
+Goto BG
+min(K,S)→N
+YUX→X
+Disp "CALCULATOR SAYS:",X,"KEEP FEWEST SIG FIGS: "+toString(N)
+{12}→L₁
+Goto FM
+Lbl ZC
+Disp "ANSWER:",Str7+" cm3"
+Goto ER
+Lbl E
+Menu("ATOMS + ISOTOPES","P N E FROM ELEMENT",E1,"ELEMENT FROM P N E",E2,"AVG ATOMIC MASS",E3,"% OF 2 ISOTOPES",E4,"BACK",M)
+Lbl E1
+ClrHome
+Input "ATOMIC # (0=SYMBOL)=",Z
+If Z=0
+Then
+Input "SYMBOL (CAPS):",Str9
+0→Z
+If length(Str9)=1
+Str9+" "→Str9
+If length(Str9)=2
+Then
+inString("H HELIBEB C N O F NENAMGALSIP S CLARK CASCTIV CRMNFECONICUZNGAGEASSEBRKRRBSRY ZRNBMOTCRURHPDAGCDINSNSBTEI XECSBALACEPRNDPMSMEUGDTBDYHOERTMYBLUHFTAW REOSIRPTAUHGTLPBBIPOATRNFRRAACTHPAU NPPUAMCMBKCFESFMMDNOLRRFDBSGBHHSMTDSRGCNNHFLMCLVTSOG",Str9)→P
+While P and fPart(P/2)=0
+inString("H HELIBEB C N O F NENAMGALSIP S CLARK CASCTIV CRMNFECONICUZNGAGEASSEBRKRRBSRY ZRNBMOTCRURHPDAGCDINSNSBTEI XECSBALACEPRNDPMSMEUGDTBDYHOERTMYBLUHFTAW REOSIRPTAUHGTLPBBIPOATRNFRRAACTHPAU NPPUAMCMBKCFESFMMDNOLRRFDBSGBHHSMTDSRGCNNHFLMCLVTSOG",Str9,P+1)→P
+End
+If P
+(P+1)/2→Z
+End
+End
+If Z<1 or Z>118 or fPart(Z)
+Then
+Disp "ERROR: NO SUCH ELEMENT.","ATOMIC # IS A WHOLE","NUMBER 1 TO 118."
+Goto ER
+End
+Input "MASS # (0=USE TABLE)=",A
+If A=0
+Then
+round(L₅(Z),0)→A
+Disp "MASS # = ATOMIC MASS","ROUNDED = "+toString(A)
+End
+Input "CHARGE (0=NONE)=",C
+If fPart(A) or fPart(C)
+Then
+Disp "ERROR: NO HALF ATOMS.","USE WHOLE NUMBERS."
+Goto ER
+End
+If A<Z
+Then
+Disp "ERROR: MASS # TOO SMALL.","MASS # = P + N SO IT","CANNOT BE LESS THAN","PROTONS ("+toString(Z)+")."
+Goto ER
+End
+If Z-C<0
+Then
+Disp "ERROR: CHARGE TOO BIG.","CANNOT LOSE MORE e-","THAN IT HAS."
+Goto ER
+End
+sub(Str0,2Z-1,2)→Str3
+If sub(Str3,2,1)=" "
+sub(Str3,1,1)→Str3
+ClrHome
+Disp "ELEMENT: "+Str3+" (#"+toString(Z)+")","PROTONS = ATOMIC #","PROTONS = "+toString(Z),"NEUTRONS = MASS # - P","= "+toString(A)+" - "+toString(Z)+" = "+toString(A-Z)
+Pause 
+Disp "ELECTRONS = P - CHARGE","= "+toString(Z)+" - ("+toString(C)+") = "+toString(Z-C)
+If C>0
+Disp "+ ION: LOST "+toString(C)+" e-"
+If C<0
+Disp "- ION: GAINED "+toString(abs(C))+" e-"
+If C=0
+Disp "NO CHARGE: e- = P"
+Disp "SYMBOL: "+toString(A)+"/"+toString(Z)+" "+Str3
+Goto ER
+Lbl E2
+ClrHome
+Input "PROTONS=",Z
+Input "NEUTRONS=",B
+Input "ELECTRONS=",C
+If Z<1 or Z>118 or B<0 or C<0 or fPart(Z) or fPart(B) or fPart(C)
+Then
+Disp "ERROR: PROTONS 1-118.","ALL WHOLE NUMBERS,","NONE BELOW 0."
+Goto ER
+End
+sub(Str0,2Z-1,2)→Str3
+If sub(Str3,2,1)=" "
+sub(Str3,1,1)→Str3
+ClrHome
+Disp "PROTONS PICK ELEMENT:",Str3+" (#"+toString(Z)+")","MASS # = P + N","= "+toString(Z)+" + "+toString(B)+" = "+toString(Z+B),"CHARGE = P - E","= "+toString(Z)+" - "+toString(C)+" = "+toString(Z-C)
+Goto ER
+Lbl E3
+ClrHome
+Disp "TYPE LISTS IN { }","EX MASSES {62.93,64.93}","EX % {69.15,30.85}"
+Input "MASSES:",L₁
+Input "PERCENTS:",L₂
+If dim(L₁)≠dim(L₂)
+Then
+Disp "ERROR: LISTS MUST BE","THE SAME LENGTH."
+Goto ER
+End
+If min(L₁)≤0 or min(L₂)<0 or sum(L₂)=0
+Then
+Disp "ERROR: MASSES MORE THAN","0. PERCENTS 0 OR MORE."
+Goto ER
+End
+ClrHome
+Disp "AVG = SUM(MASS x %)","      / SUM(%)"
+For(I,1,dim(L₁))
+Disp toString(L₁(I))+" x "+toString(L₂(I))+" = "+toString(L₁(I)L₂(I))
+End
+If abs(sum(L₂)-100)>.5 and abs(sum(L₂)-1)>.005
+Disp "NOTE: % DO NOT ADD","TO 100. CHECK THEM."
+Disp "AVG ATOMIC MASS:",sum(L₁L₂)/sum(L₂)
+Goto ER
+Lbl E4
+ClrHome
+Input "AVG MASS=",M
+Input "ISOTOPE 1 MASS=",A
+Input "ISOTOPE 2 MASS=",B
+If A=B
+Then
+Disp "ERROR: ISOTOPE MASSES","MUST BE DIFFERENT."
+Goto ER
+End
+(M-B)/(A-B)→X
+If X<0 or X>1
+Then
+Disp "ERROR: AVERAGE MUST BE","BETWEEN THE 2 MASSES."
+Goto ER
+End
+Disp "x = (AVG - M2)/(M1 - M2)","ISOTOPE 1 %:",round(100X,6),"ISOTOPE 2 %:",round(100(1-X),6)
+Goto ER
+Lbl F
+Menu("PERIODIC TABLE","LOOK UP ELEMENT",F1,"FIND BY GROUP+PERIOD",F2,"TRENDS",F3,"BACK",M)
+Lbl F1
+ClrHome
+Input "ATOMIC # (0=SYMBOL)=",Z
+If Z=0
+Then
+Input "SYMBOL (CAPS):",Str9
+0→Z
+If length(Str9)=1
+Str9+" "→Str9
+If length(Str9)=2
+Then
+inString("H HELIBEB C N O F NENAMGALSIP S CLARK CASCTIV CRMNFECONICUZNGAGEASSEBRKRRBSRY ZRNBMOTCRURHPDAGCDINSNSBTEI XECSBALACEPRNDPMSMEUGDTBDYHOERTMYBLUHFTAW REOSIRPTAUHGTLPBBIPOATRNFRRAACTHPAU NPPUAMCMBKCFESFMMDNOLRRFDBSGBHHSMTDSRGCNNHFLMCLVTSOG",Str9)→P
+While P and fPart(P/2)=0
+inString("H HELIBEB C N O F NENAMGALSIP S CLARK CASCTIV CRMNFECONICUZNGAGEASSEBRKRRBSRY ZRNBMOTCRURHPDAGCDINSNSBTEI XECSBALACEPRNDPMSMEUGDTBDYHOERTMYBLUHFTAW REOSIRPTAUHGTLPBBIPOATRNFRRAACTHPAU NPPUAMCMBKCFESFMMDNOLRRFDBSGBHHSMTDSRGCNNHFLMCLVTSOG",Str9,P+1)→P
+End
+If P
+(P+1)/2→Z
+End
+End
+If Z<1 or Z>118 or fPart(Z)
+Then
+Disp "ERROR: NO SUCH ELEMENT.","CHECK SPELLING. USE CAPS."
+Goto ER
+End
+Lbl F4
+sub(Str0,2Z-1,2)→Str3
+If sub(Str3,2,1)=" "
+sub(Str3,1,1)→Str3
+L₆(Z)→G
+1+(Z>2)+(Z>10)+(Z>18)+(Z>36)+(Z>54)+(Z>86)→P
+ClrHome
+Disp Str3+" "+sub("HYDROGEN     HELIUM       LITHIUM      BERYLLIUM    BORON        CARBON       NITROGEN     OXYGEN       FLUORINE     NEON         SODIUM       MAGNESIUM    ALUMINUM     SILICON      PHOSPHORUS   SULFUR       CHLORINE     ARGON        POTASSIUM    CALCIUM      SCANDIUM     TITANIUM     VANADIUM     CHROMIUM     MANGANESE    IRON         COBALT       NICKEL       COPPER       ZINC         GALLIUM      GERMANIUM    ARSENIC      SELENIUM     BROMINE      KRYPTON      RUBIDIUM     STRONTIUM    YTTRIUM      ZIRCONIUM    NIOBIUM      MOLYBDENUM   TECHNETIUM   RUTHENIUM    RHODIUM      PALLADIUM    SILVER       CADMIUM      INDIUM       TIN          ANTIMONY     TELLURIUM    IODINE       XENON        CESIUM       BARIUM       LANTHANUM    CERIUM       PRASEODYMIUM NEODYMIUM    PROMETHIUM   SAMARIUM     EUROPIUM     GADOLINIUM   TERBIUM      DYSPROSIUM   HOLMIUM      ERBIUM       THULIUM      YTTERBIUM    LUTETIUM     HAFNIUM      TANTALUM     TUNGSTEN     RHENIUM      OSMIUM       IRIDIUM      PLATINUM     GOLD         MERCURY      THALLIUM     LEAD         BISMUTH      POLONIUM     ASTATINE     RADON        FRANCIUM     RADIUM       ACTINIUM     THORIUM      PROTACTINIUM URANIUM      NEPTUNIUM    PLUTONIUM    AMERICIUM    CURIUM       BERKELIUM    CALIFORNIUM  EINSTEINIUM  FERMIUM      MENDELEVIUM  NOBELIUM     LAWRENCIUM   RUTHERFORDIUMDUBNIUM      SEABORGIUM   BOHRIUM      HASSIUM      MEITNERIUM   DARMSTADTIUM ROENTGENIUM  COPERNICIUM  NIHONIUM     FLEROVIUM    MOSCOVIUM    LIVERMORIUM  TENNESSINE   OGANESSON    ",13Z-12,13),"ATOMIC #: "+toString(Z),"ATOMIC MASS: "+toString(L₅(Z)),"PERIOD: "+toString(P)
+If G
+Disp "GROUP: "+toString(G)
+If G=0
+Disp "GROUP: F-BLOCK (BOTTOM)"
+If G=1 and Z>1
+Disp "ALKALI METAL"
+If Z=1
+Disp "NONMETAL (GROUP 1)"
+If G=2
+Disp "ALKALINE EARTH METAL"
+If G≥3 and G≤12
+Disp "TRANSITION METAL"
+If G=0 and Z<72
+Disp "LANTHANIDE"
+If G=0 and Z>72
+Disp "ACTINIDE"
+If G=17
+Disp "HALOGEN"
+If G=18
+Disp "NOBLE GAS"
+If max(Z={5,14,32,33,51,52})
+Disp "METALLOID"
+If max(Z={6,7,8,15,16,34})
+Disp "NONMETAL"
+If max(Z={13,31,49,50,81,82,83,84,113,114,115,116})
+Disp "METAL"
+If G=1 or G=2
+Disp "VALENCE e-: "+toString(G)
+If G≥13
+Disp "VALENCE e-: "+toString(G-10-6(Z=2))
+If G=1 or G=2 or G=13
+Disp "USUAL ION: +"+toString(G-10(G=13))
+If G=14
+Disp "USUAL ION: +4 OR -4"
+If G≥15 and G≤17
+Disp "USUAL ION: -"+toString(18-G)
+Goto ER
+Lbl F2
+ClrHome
+Input "GROUP (1-18)=",G
+Input "PERIOD (1-7)=",P
+If G<1 or G>18 or P<1 or P>7 or fPart(G) or fPart(P)
+Then
+Disp "ERROR: GROUP 1 TO 18,","PERIOD 1 TO 7."
+Goto ER
+End
+0→Z
+For(I,1,118)
+If L₆(I)=G and 1+(I>2)+(I>10)+(I>18)+(I>36)+(I>54)+(I>86)=P
+I→Z
+End
+If Z=0
+Then
+Disp "NO ELEMENT THERE.","THAT SPOT IS EMPTY."
+Goto ER
+End
+Goto F4
+Lbl F3
+ClrHome
+Disp "ATOM SIZE (RADIUS):","BIGGER GOING DOWN","BIGGER GOING LEFT","BIGGEST: Fr  SMALL: He"
+Pause 
+Disp "ELECTRONEGATIVITY AND","IONIZATION ENERGY:","BIGGER GOING UP","BIGGER GOING RIGHT","MOST EN: F (3.98)","NOBLE GASES: NO EN"
+Pause 
+Disp "METALS: LEFT SIDE","NONMETALS: RIGHT SIDE","METALLOIDS: STAIRS","(B Si Ge As Sb Te)"
+Goto ER
+Lbl G
+Menu("ION CHARGES","CHARGE BY GROUP",G1,"IONIC FORMULA",G2,"BACK",M)
+Lbl G1
+ClrHome
+Input "GROUP # (0=SYMBOL)=",G
+If G=0
+Then
+Input "SYMBOL (CAPS):",Str9
+0→Z
+If length(Str9)=1
+Str9+" "→Str9
+If length(Str9)=2
+Then
+inString("H HELIBEB C N O F NENAMGALSIP S CLARK CASCTIV CRMNFECONICUZNGAGEASSEBRKRRBSRY ZRNBMOTCRURHPDAGCDINSNSBTEI XECSBALACEPRNDPMSMEUGDTBDYHOERTMYBLUHFTAW REOSIRPTAUHGTLPBBIPOATRNFRRAACTHPAU NPPUAMCMBKCFESFMMDNOLRRFDBSGBHHSMTDSRGCNNHFLMCLVTSOG",Str9)→P
+While P and fPart(P/2)=0
+inString("H HELIBEB C N O F NENAMGALSIP S CLARK CASCTIV CRMNFECONICUZNGAGEASSEBRKRRBSRY ZRNBMOTCRURHPDAGCDINSNSBTEI XECSBALACEPRNDPMSMEUGDTBDYHOERTMYBLUHFTAW REOSIRPTAUHGTLPBBIPOATRNFRRAACTHPAU NPPUAMCMBKCFESFMMDNOLRRFDBSGBHHSMTDSRGCNNHFLMCLVTSOG",Str9,P+1)→P
+End
+If P
+(P+1)/2→Z
+End
+If Z=0
+Then
+Disp "ERROR: NO SUCH ELEMENT.","CHECK SPELLING. USE CAPS."
+Goto ER
+End
+L₆(Z)→G
+sub(Str0,2Z-1,2)→Str3
+If sub(Str3,2,1)=" "
+sub(Str3,1,1)→Str3
+If G=0
+Then
+Disp Str3+" IS F-BLOCK.","CHARGE CHANGES.","OFTEN +3."
+Goto ER
+End
+Disp Str3+" IS GROUP "+toString(G)
+End
+If G<1 or G>18 or fPart(G)
+Then
+Disp "ERROR: GROUPS GO 1 TO 18.","WHOLE NUMBERS ONLY."
+Goto ER
+End
+Disp "METAL LOSES e- = +","NONMETAL GAINS e- = -"
+If G=1
+Disp "GROUP 1 = +1","LOSES 1 e-","EX: Na BECOMES Na+"
+If G=2
+Disp "GROUP 2 = +2","LOSES 2 e-","EX: Mg BECOMES Mg2+"
+If G=13
+Disp "GROUP 13 = +3","LOSES 3 e-","EX: Al BECOMES Al3+"
+If G=14
+Disp "GROUP 14 = +4 OR -4","USUALLY SHARES e-"
+If G=15
+Disp "GROUP 15 = -3","GAINS 3 e-","EX: N BECOMES N3-"
+If G=16
+Disp "GROUP 16 = -2","GAINS 2 e-","EX: O BECOMES O2-"
+If G=17
+Disp "GROUP 17 = -1","GAINS 1 e-","EX: Cl BECOMES Cl-"
+If G=18
+Disp "GROUP 18 = 0","NOBLE GAS. ALREADY FULL.","NO ION."
+If G≥3 and G≤12
+Disp "TRANSITION METAL.","CHARGE CHANGES.","READ ROMAN NUMERAL:","IRON(III) = +3"
+Goto ER
+Lbl G2
+ClrHome
+Disp "METAL FIRST, THEN","NONMETAL. EX: AL THEN O"
+Input "METAL SYMBOL:",Str9
+0→Z
+If length(Str9)=1
+Str9+" "→Str9
+If length(Str9)=2
+Then
+inString("H HELIBEB C N O F NENAMGALSIP S CLARK CASCTIV CRMNFECONICUZNGAGEASSEBRKRRBSRY ZRNBMOTCRURHPDAGCDINSNSBTEI XECSBALACEPRNDPMSMEUGDTBDYHOERTMYBLUHFTAW REOSIRPTAUHGTLPBBIPOATRNFRRAACTHPAU NPPUAMCMBKCFESFMMDNOLRRFDBSGBHHSMTDSRGCNNHFLMCLVTSOG",Str9)→P
+While P and fPart(P/2)=0
+inString("H HELIBEB C N O F NENAMGALSIP S CLARK CASCTIV CRMNFECONICUZNGAGEASSEBRKRRBSRY ZRNBMOTCRURHPDAGCDINSNSBTEI XECSBALACEPRNDPMSMEUGDTBDYHOERTMYBLUHFTAW REOSIRPTAUHGTLPBBIPOATRNFRRAACTHPAU NPPUAMCMBKCFESFMMDNOLRRFDBSGBHHSMTDSRGCNNHFLMCLVTSOG",Str9,P+1)→P
+End
+If P
+(P+1)/2→Z
+End
+If Z=0
+Then
+Disp "ERROR: NO SUCH ELEMENT.","USE CAPS."
+Goto ER
+End
+Z→A
+L₆(Z)→G
+If G=1 or G=2
+G→B
+If G=13
+3→B
+If G≠1 and G≠2 and G≠13
+Then
+Input "METAL CHARGE (EX 3)=",B
+End
+Input "NONMETAL SYMBOL:",Str9
+0→Z
+If length(Str9)=1
+Str9+" "→Str9
+If length(Str9)=2
+Then
+inString("H HELIBEB C N O F NENAMGALSIP S CLARK CASCTIV CRMNFECONICUZNGAGEASSEBRKRRBSRY ZRNBMOTCRURHPDAGCDINSNSBTEI XECSBALACEPRNDPMSMEUGDTBDYHOERTMYBLUHFTAW REOSIRPTAUHGTLPBBIPOATRNFRRAACTHPAU NPPUAMCMBKCFESFMMDNOLRRFDBSGBHHSMTDSRGCNNHFLMCLVTSOG",Str9)→P
+While P and fPart(P/2)=0
+inString("H HELIBEB C N O F NENAMGALSIP S CLARK CASCTIV CRMNFECONICUZNGAGEASSEBRKRRBSRY ZRNBMOTCRURHPDAGCDINSNSBTEI XECSBALACEPRNDPMSMEUGDTBDYHOERTMYBLUHFTAW REOSIRPTAUHGTLPBBIPOATRNFRRAACTHPAU NPPUAMCMBKCFESFMMDNOLRRFDBSGBHHSMTDSRGCNNHFLMCLVTSOG",Str9,P+1)→P
+End
+If P
+(P+1)/2→Z
+End
+If Z=0
+Then
+Disp "ERROR: NO SUCH ELEMENT.","USE CAPS."
+Goto ER
+End
+L₆(Z)→G
+If G<15 or G>17
+Then
+Disp "ERROR: NONMETAL MUST","BE GROUP 15, 16 OR 17."
+Goto ER
+End
+18-G→C
+If B<1 or B>7 or fPart(B)
+Then
+Disp "ERROR: METAL CHARGE IS","A WHOLE NUMBER 1 TO 7."
+Goto ER
+End
+gcd(B,C)→K
+C/K→X
+B/K→Y
+sub(Str0,2Z-1,2)→Str3
+If sub(Str3,2,1)=" "
+sub(Str3,1,1)→Str3
+Str3→Str2
+A→Z
+sub(Str0,2Z-1,2)→Str3
+If sub(Str3,2,1)=" "
+sub(Str3,1,1)→Str3
+Str3→Str4
+If X>1
+Str4+toString(X)→Str4
+Str4+Str2→Str4
+If Y>1
+Str4+toString(Y)→Str4
+ClrHome
+Disp "METAL: +"+toString(B),"NONMETAL: -"+toString(C),"CRISS-CROSS CHARGES","MAKE TOTAL CHARGE 0:",toString(X)+" x "+toString(B)+" = "+toString(Y)+" x "+toString(C),"FORMULA:",Str4
+Goto ER
+Lbl H
+Menu("ELECTRON CONFIG","CONFIG OF ATOM/ION",H1,"ORBITALS IN LEVEL n",H2,"BACK",M)
+Lbl H1
+ClrHome
+Input "ATOMIC # (0=SYMBOL)=",Z
+If Z=0
+Then
+Input "SYMBOL (CAPS):",Str9
+0→Z
+If length(Str9)=1
+Str9+" "→Str9
+If length(Str9)=2
+Then
+inString("H HELIBEB C N O F NENAMGALSIP S CLARK CASCTIV CRMNFECONICUZNGAGEASSEBRKRRBSRY ZRNBMOTCRURHPDAGCDINSNSBTEI XECSBALACEPRNDPMSMEUGDTBDYHOERTMYBLUHFTAW REOSIRPTAUHGTLPBBIPOATRNFRRAACTHPAU NPPUAMCMBKCFESFMMDNOLRRFDBSGBHHSMTDSRGCNNHFLMCLVTSOG",Str9)→P
+While P and fPart(P/2)=0
+inString("H HELIBEB C N O F NENAMGALSIP S CLARK CASCTIV CRMNFECONICUZNGAGEASSEBRKRRBSRY ZRNBMOTCRURHPDAGCDINSNSBTEI XECSBALACEPRNDPMSMEUGDTBDYHOERTMYBLUHFTAW REOSIRPTAUHGTLPBBIPOATRNFRRAACTHPAU NPPUAMCMBKCFESFMMDNOLRRFDBSGBHHSMTDSRGCNNHFLMCLVTSOG",Str9,P+1)→P
+End
+If P
+(P+1)/2→Z
+End
+End
+If Z<1 or Z>118 or fPart(Z)
+Then
+Disp "ERROR: NO SUCH ELEMENT.","ATOMIC # 1 TO 118."
+Goto ER
+End
+Input "CHARGE (0=NONE)=",C
+Z-C→T
+If fPart(C) or T<0 or T>118
+Then
+Disp "ERROR: CHARGE MUST BE A","WHOLE NUMBER THAT LEAVES","0 TO 118 ELECTRONS."
+Goto ER
+End
+sub(Str0,2Z-1,2)→Str3
+If sub(Str3,2,1)=" "
+sub(Str3,1,1)→Str3
+If T=0
+Then
+Disp Str3+" WITH +"+toString(C)+" HAS","NO ELECTRONS LEFT."
+Goto ER
+End
+{1,2,2,3,3,4,3,4,5,4,5,6,4,5,6,7,5,6,7}→L₁
+{2,2,6,2,6,2,10,6,2,10,6,2,14,10,6,2,14,10,6}→L₂
+"sspspsdpsdpsfdpsfdp"→Str2
+19→dim(L₄)
+Fill(0,L₄)
+Z→E
+For(I,1,19)
+min(E,L₂(I))→L₄(I)
+E-L₄(I)→E
+End
+{24,29,41,42,44,45,46,47,78,79,57,58,64,89,90,91,92,93,96}→L₃
+For(I,1,19)
+If L₃(I)=Z
+Then
+{6,6,9,9,9,9,9,9,12,12,13,13,13,17,17,17,17,17,17}→L₁
+{7,7,10,10,10,10,10,10,14,14,14,14,14,18,18,18,18,18,18}→L₂
+1+(Z=46)+(Z=90)→K
+L₄(L₁(I))-K→L₄(L₁(I))
+L₄(L₂(I))+K→L₄(L₂(I))
+{1,2,2,3,3,4,3,4,5,4,5,6,4,5,6,7,5,6,7}→L₁
+{2,2,6,2,6,2,10,6,2,10,6,2,14,10,6,2,14,10,6}→L₂
+End
+End
+If C>0
+Then
+For(J,1,C)
+0→K
+0→B
+For(I,1,19)
+If L₄(I)
+Then
+10L₁(I)+inString("spdf",sub(Str2,I,1))→A
+If A>B
+Then
+A→B
+I→K
+End
+End
+End
+L₄(K)-1→L₄(K)
+End
+End
+If C<0
+Then
+For(J,1,⁻C)
+1→I
+While L₄(I)=L₂(I)
+I+1→I
+End
+L₄(I)+1→L₄(I)
+End
+End
+0→K
+{2,10,18,36,54,86}→L₃
+{1,3,5,8,11,15}→L₆
+For(I,1,6)
+If L₃(I)<T
+Then
+0→A
+For(J,1,L₆(I))
+A+L₄(J)→A
+End
+If A=L₃(I)
+I→K
+End
+End
+ClrHome
+If C≠0
+Disp Str3+" ION "+toString(C)+": "+toString(T)+" e-"
+If C=0
+Disp Str3+": "+toString(T)+" e-"
+Disp "FILL ORDER: 1s 2s 2p 3s"
+""→Str7
+For(I,1,19)
+If L₄(I)
+Then
+toString(L₁(I))+sub(Str2,I,1)+toString(L₄(I))+" "→Str8
+If length(Str7)+length(Str8)>26
+Then
+Disp Str7
+""→Str7
+End
+Str7+Str8→Str7
+End
+End
+Disp Str7
+Pause 
+If K
+Then
+"["+sub("HeNeArKrXeRn",2K-1,2)+"] "→Str7
+For(I,L₆(K)+1,19)
+If L₄(I)
+Then
+toString(L₁(I))+sub(Str2,I,1)+toString(L₄(I))+" "→Str8
+If length(Str7)+length(Str8)>26
+Then
+Disp Str7
+""→Str7
+End
+Str7+Str8→Str7
+End
+End
+Disp "SHORT WAY:",Str7
+End
+{1,18,1,2,13,14,15,16,17,18,1,2,13,14,15,16,17,18,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,1,2,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,1,2,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18}→L₆
+0→B
+For(I,1,19)
+If L₄(I)
+max(B,L₁(I))→B
+End
+0→A
+0→U
+For(I,1,19)
+If L₁(I)=B
+A+L₄(I)→A
+U+min(L₄(I),L₂(I)-L₄(I))→U
+End
+Disp "OUTER LEVEL n="+toString(B),"VALENCE e-: "+toString(A),"UNPAIRED e-: "+toString(U)
+If C>0
+Disp "IONS LOSE OUTER e-","FIRST (HIGHEST n)"
+Goto ER
+Lbl H2
+ClrHome
+Input "ENERGY LEVEL n=",N
+If N<1 or N>7 or fPart(N)
+Then
+Disp "ERROR: n IS A WHOLE","NUMBER 1 TO 7."
+Goto ER
+End
+Disp "SUBLEVELS: "+sub("s p d f ",1,2min(N,4)),"ORBITALS = n²","= "+toString(N)+"² = "+toString(N²),"MAX e- = 2n²","= 2 x "+toString(N²)+" = "+toString(2N²),"EACH ORBITAL: 2 e- MAX"
+Goto ER
+Lbl I
+Menu("MOLES","MOLAR MASS + %",I1,"MOLE CONVERSIONS",I2,"EMPIRICAL FORMULA",I3,"MOLECULAR FORMULA",I4,"BACK",M)
+Lbl I1
+ClrHome
+0→M
+0→E
+{0}→L₃
+{0}→L₄
+1→O
+Disp "TYPE EACH ELEMENT","AND ITS ATOM COUNT.","TYPE 0 WHEN DONE.","EX: H2O = H 2, O 1"
+While O
+Input "SYMBOL (0=DONE):",Str9
+If Str9="0"
+Then
+0→O
+Else
+0→Z
+If length(Str9)=1
+Str9+" "→Str9
+If length(Str9)=2
+Then
+inString("H HELIBEB C N O F NENAMGALSIP S CLARK CASCTIV CRMNFECONICUZNGAGEASSEBRKRRBSRY ZRNBMOTCRURHPDAGCDINSNSBTEI XECSBALACEPRNDPMSMEUGDTBDYHOERTMYBLUHFTAW REOSIRPTAUHGTLPBBIPOATRNFRRAACTHPAU NPPUAMCMBKCFESFMMDNOLRRFDBSGBHHSMTDSRGCNNHFLMCLVTSOG",Str9)→P
+While P and fPart(P/2)=0
+inString("H HELIBEB C N O F NENAMGALSIP S CLARK CASCTIV CRMNFECONICUZNGAGEASSEBRKRRBSRY ZRNBMOTCRURHPDAGCDINSNSBTEI XECSBALACEPRNDPMSMEUGDTBDYHOERTMYBLUHFTAW REOSIRPTAUHGTLPBBIPOATRNFRRAACTHPAU NPPUAMCMBKCFESFMMDNOLRRFDBSGBHHSMTDSRGCNNHFLMCLVTSOG",Str9,P+1)→P
+End
+If P
+(P+1)/2→Z
+End
+If Z=0
+Then
+Disp "NOT AN ELEMENT.","USE CAPS: CL NOT Cl"
+Else
+Input "HOW MANY ATOMS=",C
+If C<1 or fPart(C)
+Then
+Disp "WHOLE NUMBER 1+ ONLY.","NO HALF ATOMS."
+Else
+E+1→E
+Z→L₃(E)
+C→L₄(E)
+M+CL₅(Z)→M
+Disp toString(C)+" x "+toString(L₅(Z))+" = "+toString(CL₅(Z))
+End
+End
+End
+End
+If E=0
+Then
+Disp "ERROR: NO ELEMENTS","TYPED."
+Goto ER
+End
+Pause 
+ClrHome
+Disp "ADD THEM ALL UP:","MOLAR MASS =",toString(round(M,3))+" g/mol","% = PART / TOTAL x 100"
+For(I,1,E)
+L₃(I)→Z
+sub(Str0,2Z-1,2)→Str3
+If sub(Str3,2,1)=" "
+sub(Str3,1,1)→Str3
+Disp Str3+": "+toString(round(100L₄(I)L₅(Z)/M,2))+"%"
+End
+Goto ER
+Lbl I2
+Menu("MOLE CONVERSIONS","GRAMS TO MOLES",J1,"MOLES TO GRAMS",J2,"MOLES TO PARTICLES",J3,"PARTICLES TO MOLES",J4,"GRAMS TO PARTICLES",J5,"PARTICLES TO GRAMS",J6,"MOLES TO LITERS STP",J7,"LITERS STP TO MOLES",J8,"BACK",M)
+Lbl J1
+1→θ
+Goto J9
+Lbl J2
+2→θ
+Goto J9
+Lbl J3
+3→θ
+Goto J9
+Lbl J4
+4→θ
+Goto J9
+Lbl J5
+5→θ
+Goto J9
+Lbl J6
+6→θ
+Goto J9
+Lbl J7
+7→θ
+Goto J9
+Lbl J8
+8→θ
+Lbl J9
+ClrHome
+1→U
+10→C
+If θ≠1 and θ≠2 and θ≠5 and θ≠6
+Goto JB
+"MOLAR MASS (0=FIND):"→Str5
+{24}→L₁
+Goto NU
+Lbl θO
+If V
+Goto ER
+If X<0
+Goto DZ
+X→U
+S→C
+If X≠0
+Goto JB
+0→M
+0→E
+{0}→L₃
+{0}→L₄
+1→O
+Disp "TYPE EACH ELEMENT","AND ITS ATOM COUNT.","TYPE 0 WHEN DONE.","EX: H2O = H 2, O 1"
+While O
+Input "SYMBOL (0=DONE):",Str9
+If Str9="0"
+Then
+0→O
+Else
+0→Z
+If length(Str9)=1
+Str9+" "→Str9
+If length(Str9)=2
+Then
+inString("H HELIBEB C N O F NENAMGALSIP S CLARK CASCTIV CRMNFECONICUZNGAGEASSEBRKRRBSRY ZRNBMOTCRURHPDAGCDINSNSBTEI XECSBALACEPRNDPMSMEUGDTBDYHOERTMYBLUHFTAW REOSIRPTAUHGTLPBBIPOATRNFRRAACTHPAU NPPUAMCMBKCFESFMMDNOLRRFDBSGBHHSMTDSRGCNNHFLMCLVTSOG",Str9)→P
+While P and fPart(P/2)=0
+inString("H HELIBEB C N O F NENAMGALSIP S CLARK CASCTIV CRMNFECONICUZNGAGEASSEBRKRRBSRY ZRNBMOTCRURHPDAGCDINSNSBTEI XECSBALACEPRNDPMSMEUGDTBDYHOERTMYBLUHFTAW REOSIRPTAUHGTLPBBIPOATRNFRRAACTHPAU NPPUAMCMBKCFESFMMDNOLRRFDBSGBHHSMTDSRGCNNHFLMCLVTSOG",Str9,P+1)→P
+End
+If P
+(P+1)/2→Z
+End
+If Z=0
+Then
+Disp "NOT AN ELEMENT.","USE CAPS: CL NOT Cl"
+Else
+Input "HOW MANY ATOMS=",C
+If C<1 or fPart(C)
+Then
+Disp "WHOLE NUMBER 1+ ONLY.","NO HALF ATOMS."
+Else
+E+1→E
+Z→L₃(E)
+C→L₄(E)
+M+CL₅(Z)→M
+Disp toString(C)+" x "+toString(L₅(Z))+" = "+toString(CL₅(Z))
+End
+End
+End
+End
+If E=0
+Goto DZ
+Disp "MOLAR MASS = "+toString(round(M,3))
+round(M,3)→U
+10→C
+Lbl JB
+"GRAMS:"→Str5
+If θ=2 or θ=3 or θ=7
+"MOLES:"→Str5
+If θ=4 or θ=6
+"PARTICLES:"→Str5
+If θ=8
+"LITERS AT STP:"→Str5
+{25}→L₁
+Goto NU
+Lbl θP
+If V
+Goto ER
+If X≤0
+Goto DZ
+X→Y
+S→K
+ClrHome
+If θ=1
+Then
+Disp "MOLES = GRAMS / MOLAR MASS","DIVIDE "+toString(Y),"BY "+toString(U)
+Y/U→X
+min(K,C)→N
+" mol"→Str6
+End
+If θ=2
+Then
+Disp "GRAMS = MOLES x MOLAR MASS","MULTIPLY "+toString(Y),"BY "+toString(U)
+YU→X
+min(K,C)→N
+" g"→Str6
+End
+If θ=3
+Then
+Disp "PARTICLES = MOLES x","6.022 x 10^23","MULTIPLY "+toString(Y)
+6.022ᴇ23Y→X
+min(K,4)→N
+" PARTICLES"→Str6
+End
+If θ=4
+Then
+Disp "MOLES = PARTICLES /","6.022 x 10^23","DIVIDE "+toString(Y)
+Y/6.022ᴇ23→X
+min(K,4)→N
+" mol"→Str6
+End
+If θ=5
+Then
+Disp "STEP 1: GRAMS / MM","STEP 2: x 6.022 x 10^23",toString(Y)+" / "+toString(U)+" = "+toString(Y/U)
+6.022ᴇ23Y/U→X
+min(min(K,C),4)→N
+" PARTICLES"→Str6
+End
+If θ=6
+Then
+Disp "STEP 1: / 6.022 x 10^23","STEP 2: x MOLAR MASS",toString(Y)+" / 6.022E23 = "+toString(Y/6.022ᴇ23)
+YU/6.022ᴇ23→X
+min(min(K,C),4)→N
+" g"→Str6
+End
+If θ=7
+Then
+Disp "LITERS = MOLES x 22.4","MULTIPLY "+toString(Y)
+22.4Y→X
+min(K,3)→N
+" L"→Str6
+End
+If θ=8
+Then
+Disp "MOLES = LITERS / 22.4","DIVIDE "+toString(Y)
+Y/22.4→X
+min(K,3)→N
+" mol"→Str6
+End
+Disp "CALCULATOR SAYS:",X,"KEEP "+toString(N)+" SIG FIGS"
+{13}→L₁
+Goto FM
+Lbl ZD
+Disp "ANSWER:",Str7+Str6
+Goto ER
+Lbl I3
+ClrHome
+Disp "TYPE EACH ELEMENT AND","ITS GRAMS OR %.","TYPE 0 WHEN DONE."
+0→E
+{0}→L₃
+{0}→L₄
+1→O
+While O
+Input "SYMBOL (0=DONE):",Str9
+If Str9="0"
+Then
+0→O
+Else
+0→Z
+If length(Str9)=1
+Str9+" "→Str9
+If length(Str9)=2
+Then
+inString("H HELIBEB C N O F NENAMGALSIP S CLARK CASCTIV CRMNFECONICUZNGAGEASSEBRKRRBSRY ZRNBMOTCRURHPDAGCDINSNSBTEI XECSBALACEPRNDPMSMEUGDTBDYHOERTMYBLUHFTAW REOSIRPTAUHGTLPBBIPOATRNFRRAACTHPAU NPPUAMCMBKCFESFMMDNOLRRFDBSGBHHSMTDSRGCNNHFLMCLVTSOG",Str9)→P
+While P and fPart(P/2)=0
+inString("H HELIBEB C N O F NENAMGALSIP S CLARK CASCTIV CRMNFECONICUZNGAGEASSEBRKRRBSRY ZRNBMOTCRURHPDAGCDINSNSBTEI XECSBALACEPRNDPMSMEUGDTBDYHOERTMYBLUHFTAW REOSIRPTAUHGTLPBBIPOATRNFRRAACTHPAU NPPUAMCMBKCFESFMMDNOLRRFDBSGBHHSMTDSRGCNNHFLMCLVTSOG",Str9,P+1)→P
+End
+If P
+(P+1)/2→Z
+End
+If Z=0
+Then
+Disp "NOT AN ELEMENT. CAPS?"
+Else
+Input "GRAMS OR %=",C
+If C≤0
+Then
+Disp "MUST BE MORE THAN 0."
+Else
+E+1→E
+Z→L₃(E)
+C/L₅(Z)→L₄(E)
+End
+End
+End
+End
+If E<2
+Then
+Disp "ERROR: NEED 2 OR MORE","ELEMENTS."
+Goto ER
+End
+ClrHome
+Disp "STEP 1: GRAMS / MASS"
+For(I,1,E)
+L₃(I)→Z
+sub(Str0,2Z-1,2)→Str3
+If sub(Str3,2,1)=" "
+sub(Str3,1,1)→Str3
+Disp Str3+": "+toString(round(L₄(I),4))+" mol"
+End
+min(L₄)→U
+Pause 
+Disp "STEP 2: DIVIDE BY","SMALLEST ("+toString(round(U,4))+")"
+L₄/U→L₄
+For(I,1,E)
+L₃(I)→Z
+sub(Str0,2Z-1,2)→Str3
+If sub(Str3,2,1)=" "
+sub(Str3,1,1)→Str3
+Disp Str3+": "+toString(round(L₄(I),3))
+End
+1→K
+While max(abs(KL₄-round(KL₄,0)))>.1 and K<8
+K+1→K
+End
+If K=8
+Then
+Disp "NO GOOD WHOLE #s.","CHECK DATA. BEST GUESS:"
+1→K
+End
+If K>1
+Disp "STEP 3: x "+toString(K)+" TO GET","WHOLE NUMBERS"
+round(KL₄,0)→L₄
+""→Str4
+For(I,1,E)
+L₃(I)→Z
+sub(Str0,2Z-1,2)→Str3
+If sub(Str3,2,1)=" "
+sub(Str3,1,1)→Str3
+Str4+Str3→Str4
+If L₄(I)>1
+Str4+toString(L₄(I))→Str4
+End
+Disp "EMPIRICAL FORMULA:",Str4
+Goto ER
+Lbl I4
+ClrHome
+Disp "MOLECULAR = EMPIRICAL","x WHOLE NUMBER"
+Input "EMPIRICAL MASS=",E
+Input "MOLAR MASS=",M
+If E≤0 or M<E
+Then
+Disp "ERROR: MOLAR MASS MUST","BE AT LEAST EMPIRICAL","MASS. BOTH MORE THAN 0."
+Goto ER
+End
+round(M/E,0)→K
+Disp "MOLAR / EMPIRICAL","= "+toString(M/E),"ROUND = "+toString(K)
+If abs(M/E-K)>.1
+Disp "NOTE: NOT CLOSE TO A","WHOLE #. CHECK MASSES."
+Disp "MULTIPLY EVERY","SUBSCRIPT BY "+toString(K)
+Goto ER
+Lbl J
+ClrHome
+Disp "EX: H2 + O2 = H2O","2 ELEMENTS (H, O)","2 REACTANTS, 1 PRODUCT"
+Input "# OF ELEMENTS=",R
+Input "# OF REACTANTS=",A
+Input "# OF PRODUCTS=",B
+If R<1 or A<1 or B<1 or fPart(R) or fPart(A) or fPart(B) or R>10 or A+B>10
+Then
+Disp "ERROR: WHOLE NUMBERS,","1 OR MORE, 10 MAX."
+Goto ER
+End
+""→Str6
+For(I,1,R)
+"ELEMENT "+toString(I)+" SYMBOL:"→Str1
+Input Str1,Str9
+If length(Str9)=1
+Str9+" "→Str9
+Str6+sub(Str9+"  ",1,2)→Str6
+End
+A+B→C
+{max(R,C-1),max(R,C)}→dim([A])
+Fill(0,[A])
+For(J,1,C)
+ClrHome
+If J≤A
+Disp "REACTANT "+toString(J)
+If J>A
+Disp "PRODUCT "+toString(J-A)
+For(I,1,R)
+"# OF "+sub(Str6,2I-1,2)+" ATOMS="→Str1
+Input Str1,X
+While X<0 or fPart(X)
+Disp "WHOLE NUMBER 0 OR MORE"
+Input Str1,X
+End
+If J>A
+⁻X→X
+X→[A](I,J)
+End
+End
+rref([A])→[B]
+1→F
+For(I,1,C-1)
+If [B](I,I)≠1
+0→F
+End
+If R≥C
+Then
+If [B](C,C)≠0
+0→F
+End
+If not(F)
+Goto J0
+C→dim(L₁)
+1→L₁(C)
+For(I,1,C-1)
+⁻[B](I,C)→L₁(I)
+End
+1→K
+While max(abs(round(KL₁,6)-round(KL₁,0)))≠0 and K<1000
+K+1→K
+End
+If K≥1000 or min(L₁)≤0
+Goto J0
+round(KL₁,0)→L₁
+ClrHome
+Disp "COEFFICIENTS (BIG #s):"
+For(I,1,C)
+If I≤A
+Disp "REACTANT "+toString(I)+": "+toString(L₁(I))
+If I>A
+Disp "PRODUCT "+toString(I-A)+": "+toString(L₁(I))
+End
+Pause 
+Disp "COUNT ATOMS (BIG x SMALL):"
+For(I,1,R)
+0→P
+0→Q
+For(J,1,C)
+L₁(J)[A](I,J)→X
+If J≤A
+P+X→P
+If J>A
+Q-X→Q
+End
+Disp sub(Str6,2I-1,2)+": LEFT "+toString(P)+" RIGHT "+toString(Q)
+End
+Disp "SAME ON BOTH SIDES =","MASS IS CONSERVED"
+Goto ER
+Lbl J0
+ClrHome
+Disp "CANNOT BALANCE THIS.","CHECK YOUR ATOM COUNTS.","EVERY ELEMENT MUST BE","ON BOTH SIDES."
+Goto ER
+Lbl K
+Menu("LIGHT","ENERGY FROM FREQUENCY",K1,"FREQUENCY FROM ENERGY",K2,"WAVELENGTH FROM FREQ",K3,"FREQ FROM WAVELENGTH",K4,"ENERGY FROM WAVELENGTH",K5,"WAVELENGTH FROM ENERGY",K6,"THE FORMULAS",K7,"BACK",M)
+Lbl K1
+1→θ
+Goto K8
+Lbl K2
+2→θ
+Goto K8
+Lbl K3
+3→θ
+Goto K8
+Lbl K4
+4→θ
+Goto K8
+Lbl K5
+5→θ
+Goto K8
+Lbl K6
+6→θ
+Goto K8
+Lbl K7
+ClrHome
+Disp "E = h x v","c = WAVELENGTH x v","E = h x c / WAVELENGTH","h = 6.626 x 10^-34 J*s","c = 3.00 x 10^8 m/s","v = FREQUENCY (Hz, 1/s)","WAVELENGTH IN METERS","1 nm = 1 x 10^-9 m"
+Goto ER
+Lbl K8
+ClrHome
+"FREQUENCY (Hz):"→Str5
+If θ=2 or θ=6
+"ENERGY (J):"→Str5
+If θ=4 or θ=5
+Disp "IN METERS. EX 500 nm","= 5.00E-7"
+If θ=4 or θ=5
+"WAVELENGTH (m):"→Str5
+{26}→L₁
+Goto NU
+Lbl θQ
+If V
+Goto ER
+If X≤0
+Goto DZ
+X→Y
+S→K
+ClrHome
+If θ=1
+Then
+log(Y)-33.179→W
+Disp "E = h x v","MULTIPLY 6.626x10^-34","BY "+toString(Y),"h HAS 4 SIG FIGS"
+min(K,4)→N
+" J"→Str6
+End
+If θ=2
+Then
+log(Y)+33.179→W
+Disp "v = E / h","DIVIDE "+toString(Y),"BY 6.626x10^-34","h HAS 4 SIG FIGS"
+min(K,4)→N
+" Hz"→Str6
+End
+If θ=3 or θ=4
+Then
+8.477-log(Y)→W
+Disp "WAVELENGTH = c / v","OR v = c / WAVELENGTH","DIVIDE 3.00x10^8","BY "+toString(Y),"c HAS 3 SIG FIGS"
+min(K,3)→N
+" m"→Str6
+If θ=4
+" Hz"→Str6
+End
+If θ=5 or θ=6
+Then
+⁻24.702-log(Y)→W
+Disp "E = h x c / WAVELENGTH","h x c = 1.9878x10^-25","DIVIDE THAT","BY "+toString(Y),"c HAS 3 SIG FIGS"
+min(K,3)→N
+" J"→Str6
+If θ=6
+" m"→Str6
+End
+If W≥99 or W<⁻98
+Goto BG
+If θ=1
+6.626ᴇ⁻34Y→X
+If θ=2
+Y/6.626ᴇ⁻34→X
+If θ=3 or θ=4
+3ᴇ8/Y→X
+If θ=5 or θ=6
+1.9878ᴇ⁻25/Y→X
+Disp "CALCULATOR SAYS:",X,"KEEP "+toString(N)+" SIG FIGS"
+{14}→L₁
+Goto FM
+Lbl ZE
+Disp "ANSWER:",Str5+Str6
+If Str6≠" m"
+Goto ER
+X*1ᴇ9→X
+{15}→L₁
+Goto FM
+Lbl ZF
+Disp "= "+Str7+" nm"
+Goto ER
+Lbl L
+Menu("NUCLEAR","DECAY PRODUCT",P1,"AMOUNT LEFT",P2,"TIME + HALF-LIVES",P3,"FIND HALF-LIFE",P4,"PARTICLE SYMBOLS",P5,"BACK",M)
+Lbl P1
+ClrHome
+Input "ATOMIC # (0=SYMBOL)=",Z
+If Z=0
+Then
+Input "SYMBOL (CAPS):",Str9
+0→Z
+If length(Str9)=1
+Str9+" "→Str9
+If length(Str9)=2
+Then
+inString("H HELIBEB C N O F NENAMGALSIP S CLARK CASCTIV CRMNFECONICUZNGAGEASSEBRKRRBSRY ZRNBMOTCRURHPDAGCDINSNSBTEI XECSBALACEPRNDPMSMEUGDTBDYHOERTMYBLUHFTAW REOSIRPTAUHGTLPBBIPOATRNFRRAACTHPAU NPPUAMCMBKCFESFMMDNOLRRFDBSGBHHSMTDSRGCNNHFLMCLVTSOG",Str9)→P
+While P and fPart(P/2)=0
+inString("H HELIBEB C N O F NENAMGALSIP S CLARK CASCTIV CRMNFECONICUZNGAGEASSEBRKRRBSRY ZRNBMOTCRURHPDAGCDINSNSBTEI XECSBALACEPRNDPMSMEUGDTBDYHOERTMYBLUHFTAW REOSIRPTAUHGTLPBBIPOATRNFRRAACTHPAU NPPUAMCMBKCFESFMMDNOLRRFDBSGBHHSMTDSRGCNNHFLMCLVTSOG",Str9,P+1)→P
+End
+If P
+(P+1)/2→Z
+End
+End
+Input "MASS # (TOP)=",A
+If Z<1 or Z>118 or fPart(Z) or A<Z or fPart(A)
+Then
+Disp "ERROR: CHECK ATOMIC #","(1-118) AND MASS #","(NOT LESS THAN ATOMIC #)"
+Goto ER
+End
+Menu("DECAY TYPE","ALPHA",P6,"BETA (e- OUT)",P7,"POSITRON (e+ OUT)",P8,"ELECTRON CAPTURE",P9,"GAMMA",PA)
+Lbl P6
+A-4→B
+Z-2→C
+"4/2 He"→Str2
+"ALPHA: MASS -4, ATOMIC# -2"→Str4
+Goto PB
+Lbl P7
+A→B
+Z+1→C
+"0/-1 e"→Str2
+"BETA: ATOMIC # +1"→Str4
+Goto PB
+Lbl P8
+A→B
+Z-1→C
+"0/+1 e"→Str2
+"POSITRON: ATOMIC # -1"→Str4
+Goto PB
+Lbl P9
+A→B
+Z-1→C
+"0/-1 e (IN)"→Str2
+"E- CAPTURE: ATOMIC # -1"→Str4
+Goto PB
+Lbl PA
+A→B
+Z→C
+"0/0 GAMMA"→Str2
+"GAMMA: NOTHING CHANGES"→Str4
+Lbl PB
+Z→E
+If C<1 or B<C
+Then
+Disp "ERROR: THAT DECAY","IS NOT POSSIBLE HERE."
+Goto ER
+End
+sub(Str0,2Z-1,2)→Str3
+If sub(Str3,2,1)=" "
+sub(Str3,1,1)→Str3
+Str3→Str1
+C→Z
+sub(Str0,2Z-1,2)→Str3
+If sub(Str3,2,1)=" "
+sub(Str3,1,1)→Str3
+ClrHome
+Disp Str4,"START: "+toString(A)+"/"+toString(E)+" "+Str1
+Disp "PARTICLE: "+Str2,"PRODUCT: "+toString(B)+"/"+toString(C)+" "+Str3,"TOP #s ADD UP SAME","BOTTOM #s ADD UP SAME"
+Goto ER
+Lbl P2
+ClrHome
+Disp "LEFT = START x (1/2)^n","n = TIME / HALF-LIFE"
+"START AMOUNT:"→Str5
+{27}→L₁
+Goto NU
+Lbl θR
+If V
+Goto ER
+X→Y
+S→K
+"HALF-LIFE:"→Str5
+{28}→L₁
+Goto NU
+Lbl θS
+If V
+Goto ER
+X→U
+min(K,S)→K
+"TIME (SAME UNITS):"→Str5
+{29}→L₁
+Goto NU
+Lbl θT
+If V
+Goto ER
+If Y≤0 or U≤0 or X<0
+Goto DZ
+X/U→E
+If E*.30103>98
+Goto BG
+min(K,S)→N
+ClrHome
+Disp "n = "+toString(X)+" / "+toString(U),"n = "+toString(E)+" HALF-LIVES","LEFT = "+toString(Y)+" x (1/2)^"+toString(E)
+Y(.5)^E→X
+Disp "CALCULATOR SAYS:",X
+{16}→L₁
+Goto FM
+Lbl ZG
+Disp "ANSWER:",Str7
+Goto ER
+Lbl P3
+ClrHome
+Disp "n = LOG(START/LEFT)","      / LOG(2)","TIME = n x HALF-LIFE"
+"START AMOUNT:"→Str5
+{30}→L₁
+Goto NU
+Lbl θU
+If V
+Goto ER
+X→Y
+S→K
+"AMOUNT LEFT:"→Str5
+{31}→L₁
+Goto NU
+Lbl θV
+If V
+Goto ER
+X→U
+min(K,S)→K
+"HALF-LIFE:"→Str5
+{32}→L₁
+Goto NU
+Lbl θW
+If V
+Goto ER
+If Y≤0 or U≤0 or X≤0
+Goto DZ
+If U>Y
+Then
+Disp "ERROR: LEFT CANNOT BE","MORE THAN START."
+Goto ER
+End
+log(Y/U)/log(2)→E
+min(K,S)→N
+ClrHome
+Disp "n = LOG("+toString(Y)+"/"+toString(U)+")","      / LOG(2)","n = "+toString(E)+" HALF-LIVES","TIME = n x "+toString(X)
+EX→X
+Disp "CALCULATOR SAYS:",X
+{17}→L₁
+Goto FM
+Lbl ZH
+Disp "TIME ANSWER:",Str7
+Goto ER
+Lbl P4
+ClrHome
+Disp "HALF-LIFE = TIME / n","n = LOG(START/LEFT)","      / LOG(2)"
+"START AMOUNT:"→Str5
+{33}→L₁
+Goto NU
+Lbl θX
+If V
+Goto ER
+X→Y
+S→K
+"AMOUNT LEFT:"→Str5
+{34}→L₁
+Goto NU
+Lbl θY
+If V
+Goto ER
+X→U
+min(K,S)→K
+"TIME:"→Str5
+{35}→L₁
+Goto NU
+Lbl θZ
+If V
+Goto ER
+If Y≤0 or U≤0 or X≤0
+Goto DZ
+If U≥Y
+Then
+Disp "ERROR: LEFT MUST BE","LESS THAN START."
+Goto ER
+End
+log(Y/U)/log(2)→E
+min(K,S)→N
+ClrHome
+Disp "n = "+toString(E)+" HALF-LIVES","HALF-LIFE = "+toString(X)+" / n"
+X/E→X
+Disp "CALCULATOR SAYS:",X
+{18}→L₁
+Goto FM
+Lbl ZI
+Disp "HALF-LIFE ANSWER:",Str7
+Goto ER
+Lbl P5
+ClrHome
+Disp "ALPHA:    4/2 He","BETA:     0/-1 e","POSITRON: 0/+1 e","GAMMA:    0/0 (ENERGY)","NEUTRON:  1/0 n","PROTON:   1/1 p","TOP = MASS #","BOTTOM = CHARGE/ATOMIC #"
+Goto ER
+Lbl NU
+Input Str5,Str9
+0→V
+""→Str1
+For(I,1,length(Str9))
+sub(Str9,I,1)→Str3
+If Str3="-"
+"⁻"→Str3
+If Str3="E"
+"ᴇ"→Str3
+If Str3≠"," and Str3≠" "
+Str1+Str3→Str1
+End
+inString(Str1,"*10^")→I
+If I
+Then
+If I=1 or I+4>length(Str1)
+Then
+1→V
+Else
+sub(Str1,1,I-1)+"ᴇ"+sub(Str1,I+4,length(Str1)-I-3)→Str1
+End
+End
+If length(Str1)=0
+1→V
+0→P
+0→Q
+0→T
+If not(V)
+Then
+For(I,1,length(Str1))
+sub(Str1,I,1)→Str3
+If inString("0123456789",Str3)
+Then
+If not(Q)
+T+1→T
+Else
+If Str3="."
+Then
+If Q
+1→V
+P+1→P
+Else
+If Str3="⁻"
+Then
+If I>1
+Then
+If sub(Str1,I-1,1)≠"ᴇ"
+1→V
+End
+Else
+If Str3="ᴇ"
+Then
+If Q
+1→V
+I→Q
+Else
+1→V
+End
+End
+End
+End
+End
+If P>1 or T=0 or Q=1
+1→V
+End
+If not(V)
+Then
+sub(Str1,length(Str1),1)→Str3
+If Str3="ᴇ" or Str3="⁻"
+1→V
+End
+0→W
+If not(V)
+Then
+If Q
+expr(sub(Str1,Q+1,length(Str1)-Q))→W
+If abs(W)>99
+1→V
+End
+If not(V)
+Then
+If Q
+Then
+sub(Str1,1,Q-1)→Str4
+Else
+Str1→Str4
+End
+If sub(Str4,1,1)="⁻"
+sub(Str4,2,length(Str4)-1)→Str4
+0→F
+0→L
+0→R
+0→O
+For(I,1,length(Str4))
+sub(Str4,I,1)→Str3
+If Str3="."
+Then
+I→O
+Else
+If O
+R+1→R
+If Str3≠"0"
+Then
+If not(F)
+I→F
+I→L
+End
+End
+End
+If F=0
+Then
+max(1,R)→S
+Else
+If O
+Then
+length(Str4)-F+1-(O>F)→S
+Else
+L-F+1→S
+End
+End
+If O
+Then
+R-W→D
+Else
+If F
+Then
+L-length(Str4)-W→D
+Else
+⁻W→D
+End
+End
+If F
+Then
+If O
+Then
+O-F→H
+Else
+length(Str4)+1-F→H
+End
+If H>0
+H-1→H
+If H+W>98 or H+W<⁻98
+1→V
+End
+End
+If V
+Then
+Disp "ERROR: NOT A NUMBER I","CAN READ. TYPE IT LIKE","2.5 OR 6.02E23"
+Else
+expr(Str1)→X
+End
+If L₁(1)=1
+Goto θ1
+If L₁(1)=2
+Goto θ2
+If L₁(1)=3
+Goto θ3
+If L₁(1)=4
+Goto θ4
+If L₁(1)=5
+Goto θ5
+If L₁(1)=6
+Goto θ6
+If L₁(1)=7
+Goto θ7
+If L₁(1)=8
+Goto θ8
+If L₁(1)=9
+Goto θ9
+If L₁(1)=10
+Goto θA
+If L₁(1)=11
+Goto θB
+If L₁(1)=12
+Goto θC
+If L₁(1)=13
+Goto θD
+If L₁(1)=14
+Goto θE
+If L₁(1)=15
+Goto θF
+If L₁(1)=16
+Goto θG
+If L₁(1)=17
+Goto θH
+If L₁(1)=18
+Goto θI
+If L₁(1)=19
+Goto θJ
+If L₁(1)=20
+Goto θK
+If L₁(1)=21
+Goto θL
+If L₁(1)=22
+Goto θM
+If L₁(1)=23
+Goto θN
+If L₁(1)=24
+Goto θO
+If L₁(1)=25
+Goto θP
+If L₁(1)=26
+Goto θQ
+If L₁(1)=27
+Goto θR
+If L₁(1)=28
+Goto θS
+If L₁(1)=29
+Goto θT
+If L₁(1)=30
+Goto θU
+If L₁(1)=31
+Goto θV
+If L₁(1)=32
+Goto θW
+If L₁(1)=33
+Goto θX
+If L₁(1)=34
+Goto θY
+If L₁(1)=35
+Goto θZ
+Lbl FM
+If X=0
+Then
+"0"→Str7
+"0"→Str5
+0→G
+Else
+min(10,max(1,round(N,0)))→N
+int(log(abs(X)))→G
+round(abs(X)/10^G*10^(N-1),0)→F
+If F≥10^N
+Then
+G+1→G
+round(abs(X)/10^G*10^(N-1),0)→F
+End
+If F<10^(N-1)
+Then
+G-1→G
+round(abs(X)/10^G*10^(N-1),0)→F
+End
+toString(F)→Str8
+sub(Str8,1,1)→Str5
+If N>1
+Str5+"."+sub(Str8,2,N-1)→Str5
+Str5+"x10^"+toString(G)→Str5
+If X<0
+"⁻"+Str5→Str5
+G+1→H
+""→Str7
+If X<0
+"⁻"→Str7
+If H≤0
+Then
+Str7+"0."→Str7
+For(J,1,⁻H)
+Str7+"0"→Str7
+End
+Str7+Str8→Str7
+Else
+If N≤H
+Then
+Str7+Str8→Str7
+For(J,1,H-N)
+Str7+"0"→Str7
+End
+If N=H and sub(Str8,N,1)="0"
+Str7+"."→Str7
+Else
+Str7+sub(Str8,1,H)+"."+sub(Str8,H+1,N-H)→Str7
+End
+End
+If abs(G)>20
+Str5→Str7
+End
+If L₁(1)=1
+Goto Z1
+If L₁(1)=2
+Goto Z2
+If L₁(1)=3
+Goto Z3
+If L₁(1)=4
+Goto Z4
+If L₁(1)=5
+Goto Z5
+If L₁(1)=6
+Goto Z6
+If L₁(1)=7
+Goto Z7
+If L₁(1)=8
+Goto Z8
+If L₁(1)=9
+Goto Z9
+If L₁(1)=10
+Goto ZA
+If L₁(1)=11
+Goto ZB
+If L₁(1)=12
+Goto ZC
+If L₁(1)=13
+Goto ZD
+If L₁(1)=14
+Goto ZE
+If L₁(1)=15
+Goto ZF
+If L₁(1)=16
+Goto ZG
+If L₁(1)=17
+Goto ZH
+If L₁(1)=18
+Goto ZI

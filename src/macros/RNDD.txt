@@ -1,0 +1,15 @@
+If E≥0
+Then
+round(X,min(9,E))→X
+Else
+round(X/10^(⁻E),0)*10^(⁻E)→X
+End
+int(log(abs(X)+(X=0))+1ᴇ⁻12)+1+E→N
+@FMT
+If X=0 and E>0
+Then
+"0."→Str7
+For(J,1,min(9,E))
+Str7+"0"→Str7
+End
+End

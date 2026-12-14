@@ -1,0 +1,159 @@
+Lbl H
+Menu("ELECTRON CONFIG","CONFIG OF ATOM/ION",H1,"ORBITALS IN LEVEL n",H2,"BACK",M)
+Lbl H1
+ClrHome
+Input "ATOMIC # (0=SYMBOL)=",Z
+If Z=0
+Then
+Input "SYMBOL (CAPS):",Str9
+@SYM
+End
+If Z<1 or Z>118 or fPart(Z)
+Then
+Disp "ERROR: NO SUCH ELEMENT.","ATOMIC # 1 TO 118."
+Goto ER
+End
+Input "CHARGE (0=NONE)=",C
+Z-C→T
+If fPart(C) or T<0 or T>118
+Then
+Disp "ERROR: CHARGE MUST BE A","WHOLE NUMBER THAT LEAVES","0 TO 118 ELECTRONS."
+Goto ER
+End
+@ZSYM
+If T=0
+Then
+Disp Str3+" WITH +"+toString(C)+" HAS","NO ELECTRONS LEFT."
+Goto ER
+End
+{1,2,2,3,3,4,3,4,5,4,5,6,4,5,6,7,5,6,7}→L₁
+{2,2,6,2,6,2,10,6,2,10,6,2,14,10,6,2,14,10,6}→L₂
+"sspspsdpsdpsfdpsfdp"→Str2
+19→dim(L₄)
+Fill(0,L₄)
+Z→E
+For(I,1,19)
+min(E,L₂(I))→L₄(I)
+E-L₄(I)→E
+End
+{24,29,41,42,44,45,46,47,78,79,57,58,64,89,90,91,92,93,96}→L₃
+For(I,1,19)
+If L₃(I)=Z
+Then
+{6,6,9,9,9,9,9,9,12,12,13,13,13,17,17,17,17,17,17}→L₁
+{7,7,10,10,10,10,10,10,14,14,14,14,14,18,18,18,18,18,18}→L₂
+1+(Z=46)+(Z=90)→K
+L₄(L₁(I))-K→L₄(L₁(I))
+L₄(L₂(I))+K→L₄(L₂(I))
+{1,2,2,3,3,4,3,4,5,4,5,6,4,5,6,7,5,6,7}→L₁
+{2,2,6,2,6,2,10,6,2,10,6,2,14,10,6,2,14,10,6}→L₂
+End
+End
+If C>0
+Then
+For(J,1,C)
+0→K
+0→B
+For(I,1,19)
+If L₄(I)
+Then
+10L₁(I)+inString("spdf",sub(Str2,I,1))→A
+If A>B
+Then
+A→B
+I→K
+End
+End
+End
+L₄(K)-1→L₄(K)
+End
+End
+If C<0
+Then
+For(J,1,⁻C)
+1→I
+While L₄(I)=L₂(I)
+I+1→I
+End
+L₄(I)+1→L₄(I)
+End
+End
+0→K
+{2,10,18,36,54,86}→L₃
+{1,3,5,8,11,15}→L₆
+For(I,1,6)
+If L₃(I)<T
+Then
+0→A
+For(J,1,L₆(I))
+A+L₄(J)→A
+End
+If A=L₃(I)
+I→K
+End
+End
+ClrHome
+If C≠0
+Disp Str3+" ION "+toString(C)+": "+toString(T)+" e-"
+If C=0
+Disp Str3+": "+toString(T)+" e-"
+Disp "FILL ORDER: 1s 2s 2p 3s"
+""→Str7
+For(I,1,19)
+If L₄(I)
+Then
+toString(L₁(I))+sub(Str2,I,1)+toString(L₄(I))+" "→Str8
+If length(Str7)+length(Str8)>26
+Then
+Disp Str7
+""→Str7
+End
+Str7+Str8→Str7
+End
+End
+Disp Str7
+Pause 
+If K
+Then
+"["+sub("HeNeArKrXeRn",2K-1,2)+"] "→Str7
+For(I,L₆(K)+1,19)
+If L₄(I)
+Then
+toString(L₁(I))+sub(Str2,I,1)+toString(L₄(I))+" "→Str8
+If length(Str7)+length(Str8)>26
+Then
+Disp Str7
+""→Str7
+End
+Str7+Str8→Str7
+End
+End
+Disp "SHORT WAY:",Str7
+End
+{GROUPS}→L₆
+0→B
+For(I,1,19)
+If L₄(I)
+max(B,L₁(I))→B
+End
+0→A
+0→U
+For(I,1,19)
+If L₁(I)=B
+A+L₄(I)→A
+U+min(L₄(I),L₂(I)-L₄(I))→U
+End
+Disp "OUTER LEVEL n="+toString(B),"VALENCE e-: "+toString(A),"UNPAIRED e-: "+toString(U)
+If C>0
+Disp "IONS LOSE OUTER e-","FIRST (HIGHEST n)"
+Goto ER
+Lbl H2
+ClrHome
+Input "ENERGY LEVEL n=",N
+If N<1 or N>7 or fPart(N)
+Then
+Disp "ERROR: n IS A WHOLE","NUMBER 1 TO 7."
+Goto ER
+End
+Disp "SUBLEVELS: "+sub("s p d f ",1,2min(N,4)),"ORBITALS = n²","= "+toString(N)+"² = "+toString(N²),"MAX e- = 2n²","= 2 x "+toString(N²)+" = "+toString(2N²),"EACH ORBITAL: 2 e- MAX"
+Goto ER

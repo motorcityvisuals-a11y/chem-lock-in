@@ -1,0 +1,295 @@
+Lbl E
+Menu("ATOMS + ISOTOPES","P N E FROM ELEMENT",E1,"ELEMENT FROM P N E",E2,"AVG ATOMIC MASS",E3,"% OF 2 ISOTOPES",E4,"BACK",M)
+Lbl E1
+ClrHome
+Input "ATOMIC # (0=SYMBOL)=",Z
+If Z=0
+Then
+Input "SYMBOL (CAPS):",Str9
+@SYM
+End
+If Z<1 or Z>118 or fPart(Z)
+Then
+Disp "ERROR: NO SUCH ELEMENT.","ATOMIC # IS A WHOLE","NUMBER 1 TO 118."
+Goto ER
+End
+Input "MASS # (0=USE TABLE)=",A
+If A=0
+Then
+round(L₅(Z),0)→A
+Disp "MASS # = ATOMIC MASS","ROUNDED = "+toString(A)
+End
+Input "CHARGE (0=NONE)=",C
+If fPart(A) or fPart(C)
+Then
+Disp "ERROR: NO HALF ATOMS.","USE WHOLE NUMBERS."
+Goto ER
+End
+If A<Z
+Then
+Disp "ERROR: MASS # TOO SMALL.","MASS # = P + N SO IT","CANNOT BE LESS THAN","PROTONS ("+toString(Z)+")."
+Goto ER
+End
+If Z-C<0
+Then
+Disp "ERROR: CHARGE TOO BIG.","CANNOT LOSE MORE e-","THAN IT HAS."
+Goto ER
+End
+@ZSYM
+ClrHome
+Disp "ELEMENT: "+Str3+" (#"+toString(Z)+")","PROTONS = ATOMIC #","PROTONS = "+toString(Z),"NEUTRONS = MASS # - P","= "+toString(A)+" - "+toString(Z)+" = "+toString(A-Z)
+Pause 
+Disp "ELECTRONS = P - CHARGE","= "+toString(Z)+" - ("+toString(C)+") = "+toString(Z-C)
+If C>0
+Disp "+ ION: LOST "+toString(C)+" e-"
+If C<0
+Disp "- ION: GAINED "+toString(abs(C))+" e-"
+If C=0
+Disp "NO CHARGE: e- = P"
+Disp "SYMBOL: "+toString(A)+"/"+toString(Z)+" "+Str3
+Goto ER
+Lbl E2
+ClrHome
+Input "PROTONS=",Z
+Input "NEUTRONS=",B
+Input "ELECTRONS=",C
+If Z<1 or Z>118 or B<0 or C<0 or fPart(Z) or fPart(B) or fPart(C)
+Then
+Disp "ERROR: PROTONS 1-118.","ALL WHOLE NUMBERS,","NONE BELOW 0."
+Goto ER
+End
+@ZSYM
+ClrHome
+Disp "PROTONS PICK ELEMENT:",Str3+" (#"+toString(Z)+")","MASS # = P + N","= "+toString(Z)+" + "+toString(B)+" = "+toString(Z+B),"CHARGE = P - E","= "+toString(Z)+" - "+toString(C)+" = "+toString(Z-C)
+Goto ER
+Lbl E3
+ClrHome
+Disp "TYPE LISTS IN { }","EX MASSES {62.93,64.93}","EX % {69.15,30.85}"
+Input "MASSES:",L₁
+Input "PERCENTS:",L₂
+If dim(L₁)≠dim(L₂)
+Then
+Disp "ERROR: LISTS MUST BE","THE SAME LENGTH."
+Goto ER
+End
+If min(L₁)≤0 or min(L₂)<0 or sum(L₂)=0
+Then
+Disp "ERROR: MASSES MORE THAN","0. PERCENTS 0 OR MORE."
+Goto ER
+End
+ClrHome
+Disp "AVG = SUM(MASS x %)","      / SUM(%)"
+For(I,1,dim(L₁))
+Disp toString(L₁(I))+" x "+toString(L₂(I))+" = "+toString(L₁(I)L₂(I))
+End
+If abs(sum(L₂)-100)>.5 and abs(sum(L₂)-1)>.005
+Disp "NOTE: % DO NOT ADD","TO 100. CHECK THEM."
+Disp "AVG ATOMIC MASS:",sum(L₁L₂)/sum(L₂)
+Goto ER
+Lbl E4
+ClrHome
+Input "AVG MASS=",M
+Input "ISOTOPE 1 MASS=",A
+Input "ISOTOPE 2 MASS=",B
+If A=B
+Then
+Disp "ERROR: ISOTOPE MASSES","MUST BE DIFFERENT."
+Goto ER
+End
+(M-B)/(A-B)→X
+If X<0 or X>1
+Then
+Disp "ERROR: AVERAGE MUST BE","BETWEEN THE 2 MASSES."
+Goto ER
+End
+Disp "x = (AVG - M2)/(M1 - M2)","ISOTOPE 1 %:",round(100X,6),"ISOTOPE 2 %:",round(100(1-X),6)
+Goto ER
+Lbl F
+Menu("PERIODIC TABLE","LOOK UP ELEMENT",F1,"FIND BY GROUP+PERIOD",F2,"TRENDS",F3,"BACK",M)
+Lbl F1
+ClrHome
+Input "ATOMIC # (0=SYMBOL)=",Z
+If Z=0
+Then
+Input "SYMBOL (CAPS):",Str9
+@SYM
+End
+If Z<1 or Z>118 or fPart(Z)
+Then
+Disp "ERROR: NO SUCH ELEMENT.","CHECK SPELLING. USE CAPS."
+Goto ER
+End
+Lbl F4
+@ZSYM
+L₆(Z)→G
+1+(Z>2)+(Z>10)+(Z>18)+(Z>36)+(Z>54)+(Z>86)→P
+ClrHome
+Disp Str3+" "+sub("{NAMES}",13Z-12,13),"ATOMIC #: "+toString(Z),"ATOMIC MASS: "+toString(L₅(Z)),"PERIOD: "+toString(P)
+If G
+Disp "GROUP: "+toString(G)
+If G=0
+Disp "GROUP: F-BLOCK (BOTTOM)"
+If G=1 and Z>1
+Disp "ALKALI METAL"
+If Z=1
+Disp "NONMETAL (GROUP 1)"
+If G=2
+Disp "ALKALINE EARTH METAL"
+If G≥3 and G≤12
+Disp "TRANSITION METAL"
+If G=0 and Z<72
+Disp "LANTHANIDE"
+If G=0 and Z>72
+Disp "ACTINIDE"
+If G=17
+Disp "HALOGEN"
+If G=18
+Disp "NOBLE GAS"
+If max(Z={5,14,32,33,51,52})
+Disp "METALLOID"
+If max(Z={6,7,8,15,16,34})
+Disp "NONMETAL"
+If max(Z={13,31,49,50,81,82,83,84,113,114,115,116})
+Disp "METAL"
+If G=1 or G=2
+Disp "VALENCE e-: "+toString(G)
+If G≥13
+Disp "VALENCE e-: "+toString(G-10-6(Z=2))
+If G=1 or G=2 or G=13
+Disp "USUAL ION: +"+toString(G-10(G=13))
+If G=14
+Disp "USUAL ION: +4 OR -4"
+If G≥15 and G≤17
+Disp "USUAL ION: -"+toString(18-G)
+Goto ER
+Lbl F2
+ClrHome
+Input "GROUP (1-18)=",G
+Input "PERIOD (1-7)=",P
+If G<1 or G>18 or P<1 or P>7 or fPart(G) or fPart(P)
+Then
+Disp "ERROR: GROUP 1 TO 18,","PERIOD 1 TO 7."
+Goto ER
+End
+0→Z
+For(I,1,118)
+If L₆(I)=G and 1+(I>2)+(I>10)+(I>18)+(I>36)+(I>54)+(I>86)=P
+I→Z
+End
+If Z=0
+Then
+Disp "NO ELEMENT THERE.","THAT SPOT IS EMPTY."
+Goto ER
+End
+Goto F4
+Lbl F3
+ClrHome
+Disp "ATOM SIZE (RADIUS):","BIGGER GOING DOWN","BIGGER GOING LEFT","BIGGEST: Fr  SMALL: He"
+Pause 
+Disp "ELECTRONEGATIVITY AND","IONIZATION ENERGY:","BIGGER GOING UP","BIGGER GOING RIGHT","MOST EN: F (3.98)","NOBLE GASES: NO EN"
+Pause 
+Disp "METALS: LEFT SIDE","NONMETALS: RIGHT SIDE","METALLOIDS: STAIRS","(B Si Ge As Sb Te)"
+Goto ER
+Lbl G
+Menu("ION CHARGES","CHARGE BY GROUP",G1,"IONIC FORMULA",G2,"BACK",M)
+Lbl G1
+ClrHome
+Input "GROUP # (0=SYMBOL)=",G
+If G=0
+Then
+Input "SYMBOL (CAPS):",Str9
+@SYM
+If Z=0
+Then
+Disp "ERROR: NO SUCH ELEMENT.","CHECK SPELLING. USE CAPS."
+Goto ER
+End
+L₆(Z)→G
+@ZSYM
+If G=0
+Then
+Disp Str3+" IS F-BLOCK.","CHARGE CHANGES.","OFTEN +3."
+Goto ER
+End
+Disp Str3+" IS GROUP "+toString(G)
+End
+If G<1 or G>18 or fPart(G)
+Then
+Disp "ERROR: GROUPS GO 1 TO 18.","WHOLE NUMBERS ONLY."
+Goto ER
+End
+Disp "METAL LOSES e- = +","NONMETAL GAINS e- = -"
+If G=1
+Disp "GROUP 1 = +1","LOSES 1 e-","EX: Na BECOMES Na+"
+If G=2
+Disp "GROUP 2 = +2","LOSES 2 e-","EX: Mg BECOMES Mg2+"
+If G=13
+Disp "GROUP 13 = +3","LOSES 3 e-","EX: Al BECOMES Al3+"
+If G=14
+Disp "GROUP 14 = +4 OR -4","USUALLY SHARES e-"
+If G=15
+Disp "GROUP 15 = -3","GAINS 3 e-","EX: N BECOMES N3-"
+If G=16
+Disp "GROUP 16 = -2","GAINS 2 e-","EX: O BECOMES O2-"
+If G=17
+Disp "GROUP 17 = -1","GAINS 1 e-","EX: Cl BECOMES Cl-"
+If G=18
+Disp "GROUP 18 = 0","NOBLE GAS. ALREADY FULL.","NO ION."
+If G≥3 and G≤12
+Disp "TRANSITION METAL.","CHARGE CHANGES.","READ ROMAN NUMERAL:","IRON(III) = +3"
+Goto ER
+Lbl G2
+ClrHome
+Disp "METAL FIRST, THEN","NONMETAL. EX: AL THEN O"
+Input "METAL SYMBOL:",Str9
+@SYM
+If Z=0
+Then
+Disp "ERROR: NO SUCH ELEMENT.","USE CAPS."
+Goto ER
+End
+Z→A
+L₆(Z)→G
+If G=1 or G=2
+G→B
+If G=13
+3→B
+If G≠1 and G≠2 and G≠13
+Then
+Input "METAL CHARGE (EX 3)=",B
+End
+Input "NONMETAL SYMBOL:",Str9
+@SYM
+If Z=0
+Then
+Disp "ERROR: NO SUCH ELEMENT.","USE CAPS."
+Goto ER
+End
+L₆(Z)→G
+If G<15 or G>17
+Then
+Disp "ERROR: NONMETAL MUST","BE GROUP 15, 16 OR 17."
+Goto ER
+End
+18-G→C
+If B<1 or B>7 or fPart(B)
+Then
+Disp "ERROR: METAL CHARGE IS","A WHOLE NUMBER 1 TO 7."
+Goto ER
+End
+gcd(B,C)→K
+C/K→X
+B/K→Y
+@ZSYM
+Str3→Str2
+A→Z
+@ZSYM
+Str3→Str4
+If X>1
+Str4+toString(X)→Str4
+Str4+Str2→Str4
+If Y>1
+Str4+toString(Y)→Str4
+ClrHome
+Disp "METAL: +"+toString(B),"NONMETAL: -"+toString(C),"CRISS-CROSS CHARGES","MAKE TOTAL CHARGE 0:",toString(X)+" x "+toString(B)+" = "+toString(Y)+" x "+toString(C),"FORMULA:",Str4
+Goto ER

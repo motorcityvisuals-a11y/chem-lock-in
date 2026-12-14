@@ -1,0 +1,250 @@
+Lbl K
+Menu("LIGHT","ENERGY FROM FREQUENCY",K1,"FREQUENCY FROM ENERGY",K2,"WAVELENGTH FROM FREQ",K3,"FREQ FROM WAVELENGTH",K4,"ENERGY FROM WAVELENGTH",K5,"WAVELENGTH FROM ENERGY",K6,"THE FORMULAS",K7,"BACK",M)
+Lbl K1
+1→θ
+Goto K8
+Lbl K2
+2→θ
+Goto K8
+Lbl K3
+3→θ
+Goto K8
+Lbl K4
+4→θ
+Goto K8
+Lbl K5
+5→θ
+Goto K8
+Lbl K6
+6→θ
+Goto K8
+Lbl K7
+ClrHome
+Disp "E = h x v","c = WAVELENGTH x v","E = h x c / WAVELENGTH","h = 6.626 x 10^-34 J*s","c = 3.00 x 10^8 m/s","v = FREQUENCY (Hz, 1/s)","WAVELENGTH IN METERS","1 nm = 1 x 10^-9 m"
+Goto ER
+Lbl K8
+ClrHome
+"FREQUENCY (Hz):"→Str5
+If θ=2 or θ=6
+"ENERGY (J):"→Str5
+If θ=4 or θ=5
+Disp "IN METERS. EX 500 nm","= 5.00E-7"
+If θ=4 or θ=5
+"WAVELENGTH (m):"→Str5
+@NUMINP
+If V
+Goto ER
+If X≤0
+Goto DZ
+X→Y
+S→K
+ClrHome
+If θ=1
+Then
+log(Y)-33.179→W
+Disp "E = h x v","MULTIPLY 6.626x10^-34","BY "+toString(Y),"h HAS 4 SIG FIGS"
+min(K,4)→N
+" J"→Str6
+End
+If θ=2
+Then
+log(Y)+33.179→W
+Disp "v = E / h","DIVIDE "+toString(Y),"BY 6.626x10^-34","h HAS 4 SIG FIGS"
+min(K,4)→N
+" Hz"→Str6
+End
+If θ=3 or θ=4
+Then
+8.477-log(Y)→W
+Disp "WAVELENGTH = c / v","OR v = c / WAVELENGTH","DIVIDE 3.00x10^8","BY "+toString(Y),"c HAS 3 SIG FIGS"
+min(K,3)→N
+" m"→Str6
+If θ=4
+" Hz"→Str6
+End
+If θ=5 or θ=6
+Then
+⁻24.702-log(Y)→W
+Disp "E = h x c / WAVELENGTH","h x c = 1.9878x10^-25","DIVIDE THAT","BY "+toString(Y),"c HAS 3 SIG FIGS"
+min(K,3)→N
+" J"→Str6
+If θ=6
+" m"→Str6
+End
+If W≥99 or W<⁻98
+Goto BG
+If θ=1
+6.626ᴇ⁻34Y→X
+If θ=2
+Y/6.626ᴇ⁻34→X
+If θ=3 or θ=4
+3ᴇ8/Y→X
+If θ=5 or θ=6
+1.9878ᴇ⁻25/Y→X
+Disp "CALCULATOR SAYS:",X,"KEEP "+toString(N)+" SIG FIGS"
+@FMT
+Disp "ANSWER:",Str5+Str6
+If Str6≠" m"
+Goto ER
+X*1ᴇ9→X
+@FMT
+Disp "= "+Str7+" nm"
+Goto ER
+Lbl L
+Menu("NUCLEAR","DECAY PRODUCT",P1,"AMOUNT LEFT",P2,"TIME + HALF-LIVES",P3,"FIND HALF-LIFE",P4,"PARTICLE SYMBOLS",P5,"BACK",M)
+Lbl P1
+ClrHome
+Input "ATOMIC # (0=SYMBOL)=",Z
+If Z=0
+Then
+Input "SYMBOL (CAPS):",Str9
+@SYM
+End
+Input "MASS # (TOP)=",A
+If Z<1 or Z>118 or fPart(Z) or A<Z or fPart(A)
+Then
+Disp "ERROR: CHECK ATOMIC #","(1-118) AND MASS #","(NOT LESS THAN ATOMIC #)"
+Goto ER
+End
+Menu("DECAY TYPE","ALPHA",P6,"BETA (e- OUT)",P7,"POSITRON (e+ OUT)",P8,"ELECTRON CAPTURE",P9,"GAMMA",PA)
+Lbl P6
+A-4→B
+Z-2→C
+"4/2 He"→Str2
+"ALPHA: MASS -4, ATOMIC# -2"→Str4
+Goto PB
+Lbl P7
+A→B
+Z+1→C
+"0/-1 e"→Str2
+"BETA: ATOMIC # +1"→Str4
+Goto PB
+Lbl P8
+A→B
+Z-1→C
+"0/+1 e"→Str2
+"POSITRON: ATOMIC # -1"→Str4
+Goto PB
+Lbl P9
+A→B
+Z-1→C
+"0/-1 e (IN)"→Str2
+"E- CAPTURE: ATOMIC # -1"→Str4
+Goto PB
+Lbl PA
+A→B
+Z→C
+"0/0 GAMMA"→Str2
+"GAMMA: NOTHING CHANGES"→Str4
+Lbl PB
+Z→E
+If C<1 or B<C
+Then
+Disp "ERROR: THAT DECAY","IS NOT POSSIBLE HERE."
+Goto ER
+End
+@ZSYM
+Str3→Str1
+C→Z
+@ZSYM
+ClrHome
+Disp Str4,"START: "+toString(A)+"/"+toString(E)+" "+Str1
+Disp "PARTICLE: "+Str2,"PRODUCT: "+toString(B)+"/"+toString(C)+" "+Str3,"TOP #s ADD UP SAME","BOTTOM #s ADD UP SAME"
+Goto ER
+Lbl P2
+ClrHome
+Disp "LEFT = START x (1/2)^n","n = TIME / HALF-LIFE"
+@NUMIN "START AMOUNT:"
+If V
+Goto ER
+X→Y
+S→K
+@NUMIN "HALF-LIFE:"
+If V
+Goto ER
+X→U
+min(K,S)→K
+@NUMIN "TIME (SAME UNITS):"
+If V
+Goto ER
+If Y≤0 or U≤0 or X<0
+Goto DZ
+X/U→E
+If E*.30103>98
+Goto BG
+min(K,S)→N
+ClrHome
+Disp "n = "+toString(X)+" / "+toString(U),"n = "+toString(E)+" HALF-LIVES","LEFT = "+toString(Y)+" x (1/2)^"+toString(E)
+Y(.5)^E→X
+Disp "CALCULATOR SAYS:",X
+@FMT
+Disp "ANSWER:",Str7
+Goto ER
+Lbl P3
+ClrHome
+Disp "n = LOG(START/LEFT)","      / LOG(2)","TIME = n x HALF-LIFE"
+@NUMIN "START AMOUNT:"
+If V
+Goto ER
+X→Y
+S→K
+@NUMIN "AMOUNT LEFT:"
+If V
+Goto ER
+X→U
+min(K,S)→K
+@NUMIN "HALF-LIFE:"
+If V
+Goto ER
+If Y≤0 or U≤0 or X≤0
+Goto DZ
+If U>Y
+Then
+Disp "ERROR: LEFT CANNOT BE","MORE THAN START."
+Goto ER
+End
+log(Y/U)/log(2)→E
+min(K,S)→N
+ClrHome
+Disp "n = LOG("+toString(Y)+"/"+toString(U)+")","      / LOG(2)","n = "+toString(E)+" HALF-LIVES","TIME = n x "+toString(X)
+EX→X
+Disp "CALCULATOR SAYS:",X
+@FMT
+Disp "TIME ANSWER:",Str7
+Goto ER
+Lbl P4
+ClrHome
+Disp "HALF-LIFE = TIME / n","n = LOG(START/LEFT)","      / LOG(2)"
+@NUMIN "START AMOUNT:"
+If V
+Goto ER
+X→Y
+S→K
+@NUMIN "AMOUNT LEFT:"
+If V
+Goto ER
+X→U
+min(K,S)→K
+@NUMIN "TIME:"
+If V
+Goto ER
+If Y≤0 or U≤0 or X≤0
+Goto DZ
+If U≥Y
+Then
+Disp "ERROR: LEFT MUST BE","LESS THAN START."
+Goto ER
+End
+log(Y/U)/log(2)→E
+min(K,S)→N
+ClrHome
+Disp "n = "+toString(E)+" HALF-LIVES","HALF-LIFE = "+toString(X)+" / n"
+X/E→X
+Disp "CALCULATOR SAYS:",X
+@FMT
+Disp "HALF-LIFE ANSWER:",Str7
+Goto ER
+Lbl P5
+ClrHome
+Disp "ALPHA:    4/2 He","BETA:     0/-1 e","POSITRON: 0/+1 e","GAMMA:    0/0 (ENERGY)","NEUTRON:  1/0 n","PROTON:   1/1 p","TOP = MASS #","BOTTOM = CHARGE/ATOMIC #"
+Goto ER

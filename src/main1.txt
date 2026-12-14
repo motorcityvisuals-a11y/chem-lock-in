@@ -1,0 +1,453 @@
+Normal
+Float
+"{SYMM}"→Str0
+{MASS}→L₅
+{GROUPS}→L₆
+Lbl M
+ClrHome
+Menu("CHEM LOCK IN 1/2","SIG FIGS",A,"SCI NOTATION",B,"UNIT CONVERT",C,"DENSITY",D,"ATOMS + ISOTOPES",E,"PERIODIC TABLE",F,"ION CHARGES",G,"NEXT PAGE",N,"QUIT",Q)
+Lbl N
+Menu("CHEM LOCK IN 2/2","ELECTRON CONFIG",H,"MOLES + MOLAR MASS",I,"BALANCE EQUATION",J,"LIGHT E=hv c=λv",K,"NUCLEAR + HALF-LIFE",L,"BACK",M,"QUIT",Q)
+Lbl ER
+Pause 
+Goto M
+Lbl BG
+Disp "ERROR: ANSWER TOO BIG OR","TOO SMALL FOR THE TI-84."
+Goto ER
+Lbl Q
+ClrHome
+Stop
+Lbl A
+Menu("SIG FIGS","COUNT SIG FIGS",A1,"ROUND A NUMBER",A2,"MULTIPLY / DIVIDE",A3,"ADD / SUBTRACT",A4,"THE RULES",A5,"BACK",M)
+Lbl A1
+ClrHome
+@NUMIN "NUMBER:"
+If V
+Goto ER
+Disp "SIG FIGS: "+toString(S)
+Goto ER
+Lbl A2
+ClrHome
+@NUMIN "NUMBER:"
+If V
+Goto ER
+X→Y
+Input "HOW MANY SIG FIGS=",N
+If N<1 or N>10 or fPart(N)
+Then
+Disp "ERROR: PICK A WHOLE","NUMBER FROM 1 TO 10."
+Goto ER
+End
+Y→X
+@FMT
+Disp "ANSWER:",Str7,"SCI NOTATION:",Str5
+Goto ER
+Lbl A3
+ClrHome
+Disp "x AND / RULE:","KEEP FEWEST SIG FIGS"
+@NUMIN "FIRST:"
+If V
+Goto ER
+X→Y
+S→K
+@NUMIN "SECOND:"
+If V
+Goto ER
+X→U
+S→C
+Menu("DO WHAT","MULTIPLY",A6,"DIVIDE",A7)
+Lbl A6
+If log(abs(Y)+(Y=0))+log(abs(U)+(U=0))≥99
+Goto BG
+YU→X
+Goto A8
+Lbl A7
+If U=0
+Then
+Disp "ERROR: CANNOT DIVIDE","BY 0."
+Goto ER
+End
+If abs(log(abs(Y)+(Y=0))-log(abs(U)))≥99
+Goto BG
+Y/U→X
+Lbl A8
+min(K,C)→N
+ClrHome
+Disp "CALCULATOR SAYS:",X,"SIG FIGS: "+toString(K)+" AND "+toString(C),"KEEP FEWEST: "+toString(N)
+@FMT
+Disp "ANSWER:",Str7
+Goto ER
+Lbl A4
+ClrHome
+Disp "+ AND - RULE: KEEP","FEWEST DECIMAL PLACES"
+@NUMIN "FIRST:"
+If V
+Goto ER
+X→Y
+D→K
+@NUMIN "SECOND:"
+If V
+Goto ER
+X→U
+D→C
+Menu("DO WHAT","ADD",A9,"SUBTRACT",AA)
+Lbl A9
+Y+U→X
+Goto AB
+Lbl AA
+Y-U→X
+Lbl AB
+min(K,C)→E
+ClrHome
+Disp "CALCULATOR SAYS:",X
+If E≥0
+Disp "KEEP "+toString(E)+" DECIMAL PLACES"
+If E<0
+Disp "ROUND TO THE "+toString(10^(⁻E))+"s"
+@RNDD
+Disp "ANSWER:",Str7
+Goto ER
+Lbl A5
+ClrHome
+Disp "NOT 0 = ALWAYS COUNTS","0 BETWEEN = COUNTS","0 IN FRONT = NEVER","0 AT END + DOT = COUNTS","0 AT END, NO DOT = NO","EX: 0.0450 = 3","EX: 1200 = 2, 1200. = 4"
+Pause 
+Disp "x / : FEWEST SIG FIGS","+ - : FEWEST DECIMALS","EXACT #s DO NOT COUNT"
+Goto ER
+Lbl B
+Menu("SCI NOTATION","TO SCI NOTATION",B1,"FROM SCI NOTATION",B2,"BACK",M)
+Lbl B1
+ClrHome
+Disp "EX: 52,300,000 OR 0.0045"
+@NUMIN "NUMBER:"
+If V
+Goto ER
+S→N
+@FMT
+If X≠0
+Then
+If G>0
+Disp "MOVE DOT LEFT "+toString(G),"POWER IS + "+toString(G)
+If G<0
+Disp "MOVE DOT RIGHT "+toString(⁻G),"POWER IS - "+toString(⁻G)
+If G=0
+Disp "DOT DOES NOT MOVE","POWER IS 0"
+End
+Disp "SIG FIGS KEPT: "+toString(N),"ANSWER:",Str5
+Goto ER
+Lbl B2
+ClrHome
+Disp "EX: 5.23 x 10^7","TYPE 5.23 THEN 7"
+@NUMIN "NUMBER (EX 5.23):"
+If V
+Goto ER
+X→Y
+S→K
+Input "POWER OF 10=",E
+If fPart(E) or abs(E)>99
+Then
+Disp "ERROR: POWER MUST BE A","WHOLE NUMBER -99 TO 99."
+Goto ER
+End
+If log(abs(Y)+(Y=0))+E≥99 or (Y≠0)(log(abs(Y)+(Y=0))+E<⁻98)
+Goto BG
+Y*10^E→X
+K→N
+@FMT
+If E>0
+Disp "MOVE DOT RIGHT "+toString(E)
+If E<0
+Disp "MOVE DOT LEFT "+toString(⁻E)
+Disp "ANSWER:",Str7
+Goto ER
+Lbl C
+Menu("UNIT CONVERT","METRIC PREFIXES",C1,"TEMPERATURE",C2,"ENGLISH / METRIC",C3,"FACTOR LABEL CHAIN",C4,"BACK",M)
+Lbl C1
+ClrHome
+@NUMIN "VALUE:"
+If V
+Goto ER
+X→Y
+S→K
+Disp "1 TERA  T   8 DECI  d","2 GIGA  G   9 CENTI c","3 MEGA  M  10 MILLI m","4 KILO  k  11 MICRO u","5 HECTO h  12 NANO  n","6 DEKA da  13 PICO  p","7 BASE (g, L, m, s)"
+Input "FROM #",A
+Input "TO #",B
+If A<1 or A>13 or B<1 or B>13 or fPart(A) or fPart(B)
+Then
+Disp "ERROR: PICK 1 TO 13."
+Goto ER
+End
+{12,9,6,3,2,1,0,⁻1,⁻2,⁻3,⁻6,⁻9,⁻12}→L₁
+L₁(A)-L₁(B)→E
+If log(abs(Y)+(Y=0))+E≥99 or (Y≠0)(log(abs(Y)+(Y=0))+E<⁻98)
+Goto BG
+Y*10^E→X
+K→N
+@FMT
+ClrHome
+"TERA GIGA MEGA KILO HECTODEKA BASE DECI CENTIMILLIMICRONANO PICO "→Str2
+Disp "FROM "+sub(Str2,5A-4,5),"TO   "+sub(Str2,5B-4,5),"MULTIPLY BY 10^"+toString(E),"ANSWER:",Str7,"SCI:",Str5
+Goto ER
+Lbl C2
+Menu("TEMPERATURE","C TO K",T1,"K TO C",T2,"C TO F",T3,"F TO C",T4,"K TO F",T5,"F TO K",T6,"BACK",M)
+Lbl T1
+1→A
+Goto T7
+Lbl T2
+2→A
+Goto T7
+Lbl T3
+3→A
+Goto T7
+Lbl T4
+4→A
+Goto T7
+Lbl T5
+5→A
+Goto T7
+Lbl T6
+6→A
+Lbl T7
+ClrHome
+@NUMIN "TEMPERATURE:"
+If V
+Goto ER
+X→Y
+If (A=1 or A=3)(Y<⁻273.15) or (A=2 or A=5)(Y<0) or (A=4 or A=6)(Y<⁻459.67)
+Then
+Disp "ERROR: COLDER THAN","ABSOLUTE ZERO. NOTHING","GETS THAT COLD."
+Goto ER
+End
+If A=1
+Then
+Disp "K = C + 273.15"
+Y+273.15→X
+min(max(D,0),2)→E
+End
+If A=2
+Then
+Disp "C = K - 273.15"
+Y-273.15→X
+min(max(D,0),2)→E
+End
+If A=3
+Then
+Disp "F = 1.8 x C + 32"
+1.8Y+32→X
+max(D,0)→E
+End
+If A=4
+Then
+Disp "C = (F - 32) / 1.8"
+(Y-32)/1.8→X
+max(D,0)→E
+End
+If A=5
+Then
+Disp "F = 1.8(K - 273.15) + 32"
+1.8(Y-273.15)+32→X
+min(max(D,0),2)→E
+End
+If A=6
+Then
+Disp "K = (F-32)/1.8 + 273.15"
+(Y-32)/1.8+273.15→X
+min(max(D,0),2)→E
+End
+Disp "CALCULATOR SAYS:",X
+@RNDD
+Disp "ANSWER:",Str7
+Goto ER
+Lbl C3
+ClrHome
+Disp "1 INCH-CM   7 QUART-L","2 FOOT-M    8 ATM-kPa","3 MILE-KM   9 ATM-mmHg","4 POUND-KG 10 CAL-J","5 OUNCE-G  11 YARD-M","6 GALLON-L 12 POUND-G"
+Input "PAIR #",A
+If A<1 or A>12 or fPart(A)
+Then
+Disp "ERROR: PICK 1 TO 12."
+Goto ER
+End
+{2.54,.3048,1.609344,.45359237,28.349523125,3.785411784,.946352946,101.325,760,4.184,.9144,453.59237}→L₁
+L₁(A)→U
+sub("INCH  FOOT  MILE  POUND OUNCE GALLONQUART ATM   ATM   CAL   YARD  POUND ",6A-5,6)→Str2
+sub("cm    m     km    kg    g     L     L     kPa   mmHg  J     m     g     ",6A-5,6)→Str6
+Disp "1: "+Str2+"TO "+Str6,"2: "+Str6+"TO "+Str2
+Pause 
+Menu("WHICH WAY","1: LEFT TO RIGHT",C5,"2: RIGHT TO LEFT",C6)
+Lbl C5
+1→B
+Goto C7
+Lbl C6
+2→B
+Lbl C7
+ClrHome
+@NUMIN "VALUE:"
+If V
+Goto ER
+X→Y
+If abs(log(abs(Y)+(Y=0)))≥95
+Goto BG
+S→N
+If B=1
+Then
+Disp "1 "+Str2+"= "+toString(U)+" "+Str6,"MULTIPLY BY "+toString(U)
+YU→X
+Else
+Disp "1 "+Str2+"= "+toString(U)+" "+Str6,"DIVIDE BY "+toString(U)
+Y/U→X
+End
+Disp "CALCULATOR SAYS:",X
+@FMT
+Disp "ANSWER ("+toString(N)+" SIG FIGS):",Str7
+Goto ER
+Lbl C4
+ClrHome
+Disp "MULTIPLY BY TOP,","DIVIDE BY BOTTOM.","EX: 60 MIN x 60 s/1 MIN","TYPE 0 FOR TOP WHEN DONE"
+@NUMIN "START VALUE:"
+If V
+Goto ER
+X→Y
+S→K
+1→O
+While O
+Input "TOP (0=DONE)=",A
+If A=0
+Then
+0→O
+Else
+Input "BOTTOM=",B
+If A<0 or B≤0
+Then
+Disp "ERROR: USE NUMBERS","MORE THAN 0."
+Else
+If abs(log(abs(Y)+(Y=0))+log(A)-log(B))≥98
+Then
+Disp "ERROR: TOO BIG."
+Else
+YA/B→Y
+Disp "SO FAR: "+toString(Y)
+End
+End
+End
+End
+Y→X
+K→N
+@FMT
+Disp "ANSWER:",Str7
+Goto ER
+Lbl D
+Menu("DENSITY D=M/V","FIND DENSITY",D1,"FIND MASS",D2,"FIND VOLUME",D3,"VOLUME BY WATER",D4,"VOLUME OF BOX",D5,"BACK",M)
+Lbl D1
+ClrHome
+Disp "DENSITY = MASS / VOLUME"
+@NUMIN "MASS (g):"
+If V
+Goto ER
+X→Y
+S→K
+@NUMIN "VOLUME (mL OR cm3):"
+If V
+Goto ER
+If Y≤0 or X≤0
+Goto DZ
+If abs(log(Y)-log(X))≥98
+Goto BG
+min(K,S)→N
+Disp "D = M / V","DIVIDE "+toString(Y),"BY "+toString(X)
+Y/X→X
+" g/mL"→Str6
+Goto DA
+Lbl D2
+ClrHome
+Disp "MASS = DENSITY x VOLUME"
+@NUMIN "DENSITY (g/mL):"
+If V
+Goto ER
+X→Y
+S→K
+@NUMIN "VOLUME (mL):"
+If V
+Goto ER
+If Y≤0 or X≤0
+Goto DZ
+If abs(log(Y)+log(X))≥98
+Goto BG
+min(K,S)→N
+Disp "M = D x V","MULTIPLY "+toString(Y),"BY "+toString(X)
+YX→X
+" g"→Str6
+Goto DA
+Lbl D3
+ClrHome
+Disp "VOLUME = MASS / DENSITY"
+@NUMIN "MASS (g):"
+If V
+Goto ER
+X→Y
+S→K
+@NUMIN "DENSITY (g/mL):"
+If V
+Goto ER
+If Y≤0 or X≤0
+Goto DZ
+If abs(log(Y)-log(X))≥98
+Goto BG
+min(K,S)→N
+Disp "V = M / D","DIVIDE "+toString(Y),"BY "+toString(X)
+Y/X→X
+" mL"→Str6
+Lbl DA
+Disp "CALCULATOR SAYS:",X,"KEEP FEWEST SIG FIGS: "+toString(N)
+@FMT
+Disp "ANSWER:",Str7+Str6
+Goto ER
+Lbl DZ
+Disp "ERROR: MUST BE MORE","THAN 0. NO ZERO, NO","MINUS AMOUNTS."
+Goto ER
+Lbl D4
+ClrHome
+Disp "VOLUME = END - START"
+@NUMIN "START WATER (mL):"
+If V
+Goto ER
+X→Y
+D→K
+@NUMIN "END WATER (mL):"
+If V
+Goto ER
+If Y<0 or X<Y
+Then
+Disp "ERROR: END MUST BE MORE","THAN START. THE OBJECT","PUSHES WATER UP."
+Goto ER
+End
+min(K,D)→E
+Disp "V = "+toString(X)+" - "+toString(Y)
+X-Y→X
+@RNDD
+Disp "ANSWER:",Str7+" mL"
+Goto ER
+Lbl D5
+ClrHome
+Disp "VOLUME = L x W x H"
+@NUMIN "LENGTH:"
+If V
+Goto ER
+X→Y
+S→K
+@NUMIN "WIDTH:"
+If V
+Goto ER
+X→U
+min(K,S)→K
+@NUMIN "HEIGHT:"
+If V
+Goto ER
+If Y≤0 or U≤0 or X≤0
+Goto DZ
+If log(Y)+log(U)+log(X)≥98
+Goto BG
+min(K,S)→N
+YUX→X
+Disp "CALCULATOR SAYS:",X,"KEEP FEWEST SIG FIGS: "+toString(N)
+@FMT
+Disp "ANSWER:",Str7+" cm3"
+Goto ER

@@ -1,0 +1,323 @@
+Lbl I
+Menu("MOLES","MOLAR MASS + %",I1,"MOLE CONVERSIONS",I2,"EMPIRICAL FORMULA",I3,"MOLECULAR FORMULA",I4,"BACK",M)
+Lbl I1
+ClrHome
+@MM
+If E=0
+Then
+Disp "ERROR: NO ELEMENTS","TYPED."
+Goto ER
+End
+Pause 
+ClrHome
+Disp "ADD THEM ALL UP:","MOLAR MASS =",toString(round(M,3))+" g/mol","% = PART / TOTAL x 100"
+For(I,1,E)
+L₃(I)→Z
+@ZSYM
+Disp Str3+": "+toString(round(100L₄(I)L₅(Z)/M,2))+"%"
+End
+Goto ER
+Lbl I2
+Menu("MOLE CONVERSIONS","GRAMS TO MOLES",J1,"MOLES TO GRAMS",J2,"MOLES TO PARTICLES",J3,"PARTICLES TO MOLES",J4,"GRAMS TO PARTICLES",J5,"PARTICLES TO GRAMS",J6,"MOLES TO LITERS STP",J7,"LITERS STP TO MOLES",J8,"BACK",M)
+Lbl J1
+1→θ
+Goto J9
+Lbl J2
+2→θ
+Goto J9
+Lbl J3
+3→θ
+Goto J9
+Lbl J4
+4→θ
+Goto J9
+Lbl J5
+5→θ
+Goto J9
+Lbl J6
+6→θ
+Goto J9
+Lbl J7
+7→θ
+Goto J9
+Lbl J8
+8→θ
+Lbl J9
+ClrHome
+1→U
+10→C
+If θ≠1 and θ≠2 and θ≠5 and θ≠6
+Goto JB
+@NUMIN "MOLAR MASS (0=FIND):"
+If V
+Goto ER
+If X<0
+Goto DZ
+X→U
+S→C
+If X≠0
+Goto JB
+@MM
+If E=0
+Goto DZ
+Disp "MOLAR MASS = "+toString(round(M,3))
+round(M,3)→U
+10→C
+Lbl JB
+"GRAMS:"→Str5
+If θ=2 or θ=3 or θ=7
+"MOLES:"→Str5
+If θ=4 or θ=6
+"PARTICLES:"→Str5
+If θ=8
+"LITERS AT STP:"→Str5
+@NUMINP
+If V
+Goto ER
+If X≤0
+Goto DZ
+X→Y
+S→K
+ClrHome
+If θ=1
+Then
+Disp "MOLES = GRAMS / MOLAR MASS","DIVIDE "+toString(Y),"BY "+toString(U)
+Y/U→X
+min(K,C)→N
+" mol"→Str6
+End
+If θ=2
+Then
+Disp "GRAMS = MOLES x MOLAR MASS","MULTIPLY "+toString(Y),"BY "+toString(U)
+YU→X
+min(K,C)→N
+" g"→Str6
+End
+If θ=3
+Then
+Disp "PARTICLES = MOLES x","6.022 x 10^23","MULTIPLY "+toString(Y)
+6.022ᴇ23Y→X
+min(K,4)→N
+" PARTICLES"→Str6
+End
+If θ=4
+Then
+Disp "MOLES = PARTICLES /","6.022 x 10^23","DIVIDE "+toString(Y)
+Y/6.022ᴇ23→X
+min(K,4)→N
+" mol"→Str6
+End
+If θ=5
+Then
+Disp "STEP 1: GRAMS / MM","STEP 2: x 6.022 x 10^23",toString(Y)+" / "+toString(U)+" = "+toString(Y/U)
+6.022ᴇ23Y/U→X
+min(min(K,C),4)→N
+" PARTICLES"→Str6
+End
+If θ=6
+Then
+Disp "STEP 1: / 6.022 x 10^23","STEP 2: x MOLAR MASS",toString(Y)+" / 6.022E23 = "+toString(Y/6.022ᴇ23)
+YU/6.022ᴇ23→X
+min(min(K,C),4)→N
+" g"→Str6
+End
+If θ=7
+Then
+Disp "LITERS = MOLES x 22.4","MULTIPLY "+toString(Y)
+22.4Y→X
+min(K,3)→N
+" L"→Str6
+End
+If θ=8
+Then
+Disp "MOLES = LITERS / 22.4","DIVIDE "+toString(Y)
+Y/22.4→X
+min(K,3)→N
+" mol"→Str6
+End
+Disp "CALCULATOR SAYS:",X,"KEEP "+toString(N)+" SIG FIGS"
+@FMT
+Disp "ANSWER:",Str7+Str6
+Goto ER
+Lbl I3
+ClrHome
+Disp "TYPE EACH ELEMENT AND","ITS GRAMS OR %.","TYPE 0 WHEN DONE."
+0→E
+{0}→L₃
+{0}→L₄
+1→O
+While O
+Input "SYMBOL (0=DONE):",Str9
+If Str9="0"
+Then
+0→O
+Else
+@SYM
+If Z=0
+Then
+Disp "NOT AN ELEMENT. CAPS?"
+Else
+Input "GRAMS OR %=",C
+If C≤0
+Then
+Disp "MUST BE MORE THAN 0."
+Else
+E+1→E
+Z→L₃(E)
+C/L₅(Z)→L₄(E)
+End
+End
+End
+End
+If E<2
+Then
+Disp "ERROR: NEED 2 OR MORE","ELEMENTS."
+Goto ER
+End
+ClrHome
+Disp "STEP 1: GRAMS / MASS"
+For(I,1,E)
+L₃(I)→Z
+@ZSYM
+Disp Str3+": "+toString(round(L₄(I),4))+" mol"
+End
+min(L₄)→U
+Pause 
+Disp "STEP 2: DIVIDE BY","SMALLEST ("+toString(round(U,4))+")"
+L₄/U→L₄
+For(I,1,E)
+L₃(I)→Z
+@ZSYM
+Disp Str3+": "+toString(round(L₄(I),3))
+End
+1→K
+While max(abs(KL₄-round(KL₄,0)))>.1 and K<8
+K+1→K
+End
+If K=8
+Then
+Disp "NO GOOD WHOLE #s.","CHECK DATA. BEST GUESS:"
+1→K
+End
+If K>1
+Disp "STEP 3: x "+toString(K)+" TO GET","WHOLE NUMBERS"
+round(KL₄,0)→L₄
+""→Str4
+For(I,1,E)
+L₃(I)→Z
+@ZSYM
+Str4+Str3→Str4
+If L₄(I)>1
+Str4+toString(L₄(I))→Str4
+End
+Disp "EMPIRICAL FORMULA:",Str4
+Goto ER
+Lbl I4
+ClrHome
+Disp "MOLECULAR = EMPIRICAL","x WHOLE NUMBER"
+Input "EMPIRICAL MASS=",E
+Input "MOLAR MASS=",M
+If E≤0 or M<E
+Then
+Disp "ERROR: MOLAR MASS MUST","BE AT LEAST EMPIRICAL","MASS. BOTH MORE THAN 0."
+Goto ER
+End
+round(M/E,0)→K
+Disp "MOLAR / EMPIRICAL","= "+toString(M/E),"ROUND = "+toString(K)
+If abs(M/E-K)>.1
+Disp "NOTE: NOT CLOSE TO A","WHOLE #. CHECK MASSES."
+Disp "MULTIPLY EVERY","SUBSCRIPT BY "+toString(K)
+Goto ER
+Lbl J
+ClrHome
+Disp "EX: H2 + O2 = H2O","2 ELEMENTS (H, O)","2 REACTANTS, 1 PRODUCT"
+Input "# OF ELEMENTS=",R
+Input "# OF REACTANTS=",A
+Input "# OF PRODUCTS=",B
+If R<1 or A<1 or B<1 or fPart(R) or fPart(A) or fPart(B) or R>10 or A+B>10
+Then
+Disp "ERROR: WHOLE NUMBERS,","1 OR MORE, 10 MAX."
+Goto ER
+End
+""→Str6
+For(I,1,R)
+"ELEMENT "+toString(I)+" SYMBOL:"→Str1
+Input Str1,Str9
+If length(Str9)=1
+Str9+" "→Str9
+Str6+sub(Str9+"  ",1,2)→Str6
+End
+A+B→C
+{max(R,C-1),max(R,C)}→dim([A])
+Fill(0,[A])
+For(J,1,C)
+ClrHome
+If J≤A
+Disp "REACTANT "+toString(J)
+If J>A
+Disp "PRODUCT "+toString(J-A)
+For(I,1,R)
+"# OF "+sub(Str6,2I-1,2)+" ATOMS="→Str1
+Input Str1,X
+While X<0 or fPart(X)
+Disp "WHOLE NUMBER 0 OR MORE"
+Input Str1,X
+End
+If J>A
+⁻X→X
+X→[A](I,J)
+End
+End
+rref([A])→[B]
+1→F
+For(I,1,C-1)
+If [B](I,I)≠1
+0→F
+End
+If R≥C
+Then
+If [B](C,C)≠0
+0→F
+End
+If not(F)
+Goto J0
+C→dim(L₁)
+1→L₁(C)
+For(I,1,C-1)
+⁻[B](I,C)→L₁(I)
+End
+1→K
+While max(abs(round(KL₁,6)-round(KL₁,0)))≠0 and K<1000
+K+1→K
+End
+If K≥1000 or min(L₁)≤0
+Goto J0
+round(KL₁,0)→L₁
+ClrHome
+Disp "COEFFICIENTS (BIG #s):"
+For(I,1,C)
+If I≤A
+Disp "REACTANT "+toString(I)+": "+toString(L₁(I))
+If I>A
+Disp "PRODUCT "+toString(I-A)+": "+toString(L₁(I))
+End
+Pause 
+Disp "COUNT ATOMS (BIG x SMALL):"
+For(I,1,R)
+0→P
+0→Q
+For(J,1,C)
+L₁(J)[A](I,J)→X
+If J≤A
+P+X→P
+If J>A
+Q-X→Q
+End
+Disp sub(Str6,2I-1,2)+": LEFT "+toString(P)+" RIGHT "+toString(Q)
+End
+Disp "SAME ON BOTH SIDES =","MASS IS CONSERVED"
+Goto ER
+Lbl J0
+ClrHome
+Disp "CANNOT BALANCE THIS.","CHECK YOUR ATOM COUNTS.","EVERY ELEMENT MUST BE","ON BOTH SIDES."
+Goto ER

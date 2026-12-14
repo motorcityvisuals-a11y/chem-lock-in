@@ -1,0 +1,53 @@
+If X=0
+Then
+"0"→Str7
+"0"→Str5
+0→G
+Else
+min(10,max(1,round(N,0)))→N
+int(log(abs(X)))→G
+round(abs(X)/10^G*10^(N-1),0)→F
+If F≥10^N
+Then
+G+1→G
+round(abs(X)/10^G*10^(N-1),0)→F
+End
+If F<10^(N-1)
+Then
+G-1→G
+round(abs(X)/10^G*10^(N-1),0)→F
+End
+toString(F)→Str8
+sub(Str8,1,1)→Str5
+If N>1
+Str5+"."+sub(Str8,2,N-1)→Str5
+Str5+"x10^"+toString(G)→Str5
+If X<0
+"⁻"+Str5→Str5
+G+1→H
+""→Str7
+If X<0
+"⁻"→Str7
+If H≤0
+Then
+Str7+"0."→Str7
+For(J,1,⁻H)
+Str7+"0"→Str7
+End
+Str7+Str8→Str7
+Else
+If N≤H
+Then
+Str7+Str8→Str7
+For(J,1,H-N)
+Str7+"0"→Str7
+End
+If N=H and sub(Str8,N,1)="0"
+Str7+"."→Str7
+Else
+Str7+sub(Str8,1,H)+"."+sub(Str8,H+1,N-H)→Str7
+End
+End
+If abs(G)>20
+Str5→Str7
+End
